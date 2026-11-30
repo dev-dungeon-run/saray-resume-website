@@ -4,25 +4,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Saray Alexandra Martinez — Software Developer. Welcome to the Weirdlands, an interactive creature-filled portfolio." />
-  <meta name="theme-color" content="#3b2340" />
+  <meta name="description" content="Saray Alexandra Martinez — Software Developer and Software & Computer Science graduate. One portfolio, four themes: Comic Book, Sketchbook, The Weirdlands and Professional." />
+  <meta name="theme-color" content="#0b1220" />
   <link rel="icon" type="image/svg+xml" href="/saray-resume-website/favicon.svg" />
-
-  <!-- Google Fonts:
-       Bagel Fat One → chunky, blobby headings
-       Gochi Hand    → hand-lettered labels and creature speech
-       Nunito        → readable body text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gochi+Hand&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 
-  <title>The Weirdlands · Saray Alexandra Martinez</title>
-  <script type="module" crossorigin src="/saray-resume-website/assets/index-CCA8WFSZ.js"></script>
-  <link rel="stylesheet" crossorigin href="/saray-resume-website/assets/index-CziRF3f8.css">
+  <!-- Apply the saved theme's page colour + fonts before React starts, so there's no flash.
+       Mirrors src/themes/registry.js (id → bg, themeColor, fonts): keep them in sync. -->
+  <script>
+    (function () {
+      var themes = {
+        comic: ["#fff6e0", "#ffd23f", "family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400"],
+        sketch: ["#e9dfcd", "#f6efe2", "family=Caveat:wght@500;700&family=Patrick+Hand&family=Rubik+Doodle+Shadow"],
+        weird: ["#3b2340", "#3b2340", "family=Bagel+Fat+One&family=Gochi+Hand&family=Nunito:wght@500;700;800"],
+        pro: ["#0b1220", "#0b1220", "family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500"]
+      };
+      var id = "pro";
+      try {
+        var saved = localStorage.getItem("saray-portfolio-theme");
+        if (themes[saved]) id = saved;
+      } catch (e) { /* storage blocked: use the default */ }
+      var t = themes[id];
+      document.documentElement.style.backgroundColor = t[0];
+      document.documentElement.dataset.theme = id;
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", t[1]);
+      var link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = "https://fonts.googleapis.com/css2?" + t[2] + "&display=swap";
+      link.dataset.themeFonts = id;
+      document.head.appendChild(link);
+    })();
+  </script>
+
+  <title>Saray Alexandra Martinez — Portfolio</title>
+  <script type="module" crossorigin src="/saray-resume-website/assets/index-QEo_wZi8.js"></script>
+  <link rel="stylesheet" crossorigin href="/saray-resume-website/assets/index-Bh_A4ICW.css">
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root"></div>
 </body>
 
 </html>
