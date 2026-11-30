@@ -1,0 +1,384 @@
+/* =========================================================
+   Page 04 — Projects
+   ========================================================= */
+
+.projects__list {
+  display: grid;
+  gap: clamp(72px, 10vw, 120px);
+}
+
+/* ---------- One project spread ---------- */
+
+.project {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-areas: "art copy";
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+}
+
+.project--flipped {
+  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-areas: "copy art";
+}
+
+/* Screen-printed art: greyscale image multiplied onto a flat colour = duotone.
+   Hover shows the original colours. */
+.project__art-wrap {
+  grid-area: art;
+  position: relative;
+  justify-self: center;
+  width: min(100%, 360px);
+}
+
+.project__art {
+  position: relative;
+  padding: 12px;
+  background: #fff;
+  box-shadow: var(--shadow-lift);
+  transform: rotate(-3deg);
+  transition: transform 0.45s var(--ease-wobble);
+}
+
+.project--flipped .project__art {
+  transform: rotate(3deg);
+}
+
+.project__art::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 0;
+  background: var(--accent);
+}
+
+.project__art img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15) brightness(1.4);
+  mix-blend-mode: multiply;
+  transition: filter 0.5s, mix-blend-mode 0.5s;
+}
+
+.project__art-wrap:hover .project__art {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.project__art-wrap:hover .project__art img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.project__tape {
+  top: -12px;
+  left: 50%;
+  translate: -50% 0;
+  rotate: 6deg;
+}
+
+.project__art-note {
+  position: absolute;
+  bottom: -38px;
+  left: 50%;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+/* ---------- Copy scrap ---------- */
+
+.project__copy-wrap {
+  grid-area: copy;
+}
+
+.project__copy {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.project__num {
+  font-size: 1.4rem;
+}
+
+.project__title {
+  font-family: var(--font-doodle);
+  font-weight: normal;
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: 2px 3px 0 var(--ink);
+}
+
+.project__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.project__chev {
+  transition: transform 0.3s var(--ease-pop);
+}
+
+.project__flap-btn[aria-expanded="true"] .project__chev {
+  transform: rotate(180deg);
+}
+
+/* The folded flap opens downward like paper being unfolded */
+.project__flap {
+  justify-self: stretch;
+  margin-top: 6px;
+  padding: 18px 20px 18px 66px;
+  border: 2px dashed rgba(29, 26, 26, 0.45);
+  transform-origin: top center;
+}
+
+.project__flap.is-open {
+  animation: unfold 0.6s var(--ease-out);
+}
+
+@keyframes unfold {
+  0% { transform: perspective(700px) rotateX(-92deg); opacity: 0.2; }
+  60% { transform: perspective(700px) rotateX(12deg); opacity: 1; }
+  100% { transform: perspective(700px) rotateX(0deg); }
+}
+
+.project__facts {
+  display: grid;
+  gap: 10px;
+}
+
+.project__facts dt {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--tomato);
+}
+
+.project__facts dd {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.project__todo {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Project doodles ---------- */
+
+.project__doodle {
+  position: absolute;
+  z-index: 3;
+  right: -10px;
+  top: -60px;
+}
+
+/* On flipped spreads the art is on the right, so the doodle tucks under it */
+.project--flipped .project__doodle {
+  top: auto;
+  right: -24px;
+  bottom: -110px;
+}
+
+.project-doodle {
+  display: block;
+  overflow: visible;
+  filter: url(#wobble);
+}
+
+.project-doodle--cup {
+  width: clamp(90px, 12vw, 130px);
+  height: auto;
+  animation: boil 0.6s steps(1) infinite;
+}
+
+.project-doodle--cup .steam path {
+  animation: steam 2.4s ease-in-out infinite;
+}
+
+.project-doodle--cup .steam path:nth-child(2) { animation-delay: -0.8s; }
+.project-doodle--cup .steam path:nth-child(3) { animation-delay: -1.6s; }
+
+@keyframes steam {
+  0% { transform: translateY(6px); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(-10px); opacity: 0; }
+}
+
+.project-doodle--flappy {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: clamp(150px, 18vw, 200px);
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  filter: none;
+}
+
+.project-doodle--flappy svg {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  background: rgba(191, 227, 238, 0.85);
+  border: var(--line);
+  border-radius: var(--wonky);
+  filter: url(#wobble);
+}
+
+.project-doodle--flappy .bird {
+  animation: hover-bird 1.6s ease-in-out infinite;
+}
+
+.project-doodle--flappy .bird.is-flapping {
+  animation: flap-up 0.7s var(--ease-out);
+}
+
+.project-doodle--flappy .wing {
+  transform-box: fill-box;
+  transform-origin: 80% 80%;
+  animation: wing 0.35s steps(2) infinite;
+}
+
+@keyframes hover-bird {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes flap-up {
+  0% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-26px) rotate(-14deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes wing {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-35deg); }
+}
+
+.project-doodle__hint {
+  font-size: 1.2rem;
+  transform: rotate(-3deg);
+}
+
+/* ---------- Unfinished sketches ---------- */
+
+.projects__sketches {
+  position: relative;
+  margin-top: clamp(90px, 12vw, 140px);
+}
+
+.projects__subhead {
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+}
+
+.projects__sub-arrow {
+  margin: 0 0 10px 40px;
+}
+
+.projects__sketch-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 3vw, 32px);
+}
+
+.sketch-card {
+  display: grid;
+  gap: 6px;
+  padding: 12px 12px 14px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 2px dashed rgba(29, 26, 26, 0.5);
+  border-radius: var(--wonky);
+  transform: rotate(var(--tilt));
+  transition: transform 0.4s var(--ease-wobble), background-color 0.3s;
+}
+
+.sketch-card:hover {
+  background: #fff;
+  transform: rotate(0deg) scale(1.04);
+}
+
+/* Faint pencil version of the art */
+.sketch-card__art img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.8) brightness(1.35);
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  transition: opacity 0.4s;
+}
+
+.sketch-card:hover .sketch-card__art img {
+  opacity: 0.75;
+}
+
+.sketch-card__title {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.sketch-card__note {
+  font-size: 1.15rem;
+}
+
+/* ---------- Tablet + phone ---------- */
+
+@media (max-width: 860px) {
+  .project,
+  .project--flipped {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "art"
+      "copy";
+    gap: 64px;
+  }
+
+  .project__doodle,
+  .project--flipped .project__doodle {
+    top: -30px;
+    right: 0;
+    bottom: auto;
+    left: auto;
+  }
+
+  .projects__sketch-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .project__art-wrap {
+    width: min(86%, 300px);
+  }
+
+  .project__flap {
+    padding-left: 20px;
+  }
+
+  .project__actions .doodle-btn {
+    flex: 1 1 100%;
+  }
+
+  .project__doodle {
+    position: relative;
+    top: 0;
+    justify-self: center;
+  }
+}

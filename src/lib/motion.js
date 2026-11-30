@@ -1,8 +1,10 @@
 // ============================================================
 // Tiny motion engine — no animation library needed.
 //
-//  • Reveals:  any element with [data-reveal] gets the class
-//              "is-in" the first time it scrolls into view.
+//  • Reveals:  any element with [data-reveal] gets the attribute
+//              data-in the first time it scrolls into view. (An attribute,
+//              not a class: React rewrites className when a component's
+//              classes change, which would wipe a class added here.)
 //              CSS (src/styles/motion.css) does the animating.
 //  • Parallax: any element with [data-parallax="0.2"] gets a
 //              --py offset based on how far its parent is from
@@ -33,7 +35,7 @@ export function startReveals(root = document) {
   let pending = [...root.querySelectorAll("[data-reveal]")];
 
   if (prefersReducedMotion()) {
-    pending.forEach((el) => el.classList.add("is-in"));
+    pending.forEach((el) => el.setAttribute("data-in", ""));
     return () => {};
   }
 
@@ -43,8 +45,8 @@ export function startReveals(root = document) {
     const line = window.innerHeight * 0.88;
     const ready = pending.filter((el) => el.getBoundingClientRect().top < line);
     if (!ready.length) return;
-    ready.forEach((el) => el.classList.add("is-in"));
-    pending = pending.filter((el) => !el.classList.contains("is-in"));
+    ready.forEach((el) => el.setAttribute("data-in", ""));
+    pending = pending.filter((el) => !el.hasAttribute("data-in"));
     if (!pending.length) stop();
   };
 
@@ -66,10 +68,18 @@ export function startReveals(root = document) {
   return stop;
 }
 
-/** Parallax + scroll progress, driven by a single rAF loop. Returns a cleanup fn. */
+/**
+ * Parallax, scroll-drawn paths and scroll progress, driven by a single rAF loop.
+ *  • [data-parallax="0.2"]  → --py offset (see motion.css)
+ *  • [data-scroll-draw]     → an SVG path with pathLength="1000" that draws
+ *                             itself as its <svg> scrolls through the screen
+ * Returns a cleanup fn.
+ */
 export function startScrollEffects(root = document) {
   const html = document.documentElement;
-  const layers = prefersReducedMotion() ? [] : [...root.querySelectorAll("[data-parallax]")];
+  const reduced = prefersReducedMotion();
+  const layers = reduced ? [] : [...root.querySelectorAll("[data-parallax]")];
+  const drawn = [...root.querySelectorAll("[data-scroll-draw]")];
   const isSmall = window.matchMedia("(max-width: 700px)");
   let ticking = false;
 
@@ -78,6 +88,13 @@ export function startScrollEffects(root = document) {
     const vh = window.innerHeight;
     const max = html.scrollHeight - vh;
     html.style.setProperty("--scroll-progress", max > 0 ? (window.scrollY / max).toFixed(4) : "0");
+
+    for (const path of drawn) {
+      const box = (path.ownerSVGElement || path).getBoundingClientRect();
+      // 0 when the drawing's top reaches 80% down the screen, 1 when its bottom does
+      const p = reduced ? 1 : Math.min(1, Math.max(0, (vh * 0.8 - box.top) / Math.max(box.height, 1)));
+      path.style.strokeDashoffset = String(Math.round(1000 * (1 - p)));
+    }
 
     const damp = isSmall.matches ? 0.5 : 1; // calmer parallax on phones
     for (const el of layers) {
@@ -104,6 +121,45 @@ export function startScrollEffects(root = document) {
     window.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", onScroll);
   };
+}
+
+/**
+ * Googly eyes: every [data-eye] pupil (an SVG element) leans toward the mouse.
+ * data-eye="3" sets how far it can move, in SVG units. Mouse users only.
+ * Returns a cleanup fn.
+ */
+export function startEyeTracking(root = document) {
+  if (prefersReducedMotion() || !hasFinePointer()) return () => {};
+  let mx = -1;
+  let my = -1;
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    const vh = window.innerHeight;
+    for (const eye of root.querySelectorAll("[data-eye]")) {
+      const r = eye.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) continue; // off-screen
+      const dx = mx - (r.left + r.width / 2);
+      const dy = my - (r.top + r.height / 2);
+      const dist = Math.hypot(dx, dy) || 1;
+      const reach = parseFloat(eye.dataset.eye) || 3;
+      const pull = Math.min(1, dist / 160); // close to the eye → smaller step
+      eye.style.transform = `translate(${((dx / dist) * reach * pull).toFixed(2)}px, ${((dy / dist) * reach * pull).toFixed(2)}px)`;
+    }
+  };
+
+  const onMove = (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+
+  window.addEventListener("pointermove", onMove, { passive: true });
+  return () => window.removeEventListener("pointermove", onMove);
 }
 
 /** Smooth-scroll to a chapter by id (instant when reduced motion is on). */

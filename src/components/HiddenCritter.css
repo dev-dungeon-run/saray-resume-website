@@ -1,0 +1,67 @@
+/* A critter half-hidden behind its parent's edge.
+   The parent needs `position: relative; overflow: hidden` (or a clip). */
+.hidden-critter {
+  position: absolute;
+  z-index: 4;
+  padding: 0;
+  line-height: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: transform 0.35s var(--ease-wobble);
+}
+
+.hidden-critter svg {
+  overflow: visible;
+  filter: url(#wobble);
+}
+
+/* Peeking position: only the top ~40% shows */
+.hidden-critter--bottom { bottom: calc(var(--hc-size) * -0.58); }
+.hidden-critter--top { top: calc(var(--hc-size) * -0.58); transform: rotate(180deg); }
+.hidden-critter--left { left: calc(var(--hc-size) * -0.58); transform: rotate(90deg); }
+.hidden-critter--right { right: calc(var(--hc-size) * -0.58); transform: rotate(-90deg); }
+
+/* Shy: duck back down when the mouse gets close */
+.hidden-critter--bottom:hover { transform: translateY(30%); }
+.hidden-critter--top:hover { transform: rotate(180deg) translateY(30%); }
+.hidden-critter--left:hover { transform: rotate(90deg) translateY(30%); }
+.hidden-critter--right:hover { transform: rotate(-90deg) translateY(30%); }
+
+/* …but once found, it pops up and stays happy */
+.hidden-critter.is-found {
+  cursor: default;
+}
+
+.hidden-critter--bottom.is-found { transform: translateY(-30%); }
+.hidden-critter--top.is-found { transform: rotate(180deg) translateY(-30%); }
+.hidden-critter--left.is-found { transform: rotate(90deg) translateY(-30%); }
+.hidden-critter--right.is-found { transform: rotate(-90deg) translateY(-30%); }
+
+.hidden-critter.is-found .mood-idle { opacity: 0; }
+.hidden-critter .mood-happy { opacity: 0; }
+.hidden-critter.is-found .mood-happy { opacity: 1; }
+
+.hidden-critter__found {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  font-size: 1.2rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.5);
+  transition: opacity 0.2s, transform 0.4s var(--ease-pop);
+  pointer-events: none;
+}
+
+.hidden-critter.is-found .hidden-critter__found {
+  opacity: 1;
+  transform: translateX(-50%) scale(1) rotate(-6deg);
+}
+
+/* Keep the text upright for sideways critters */
+.hidden-critter--top .hidden-critter__found,
+.hidden-critter--left .hidden-critter__found,
+.hidden-critter--right .hidden-critter__found {
+  display: none;
+}

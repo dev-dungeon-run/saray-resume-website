@@ -1,0 +1,417 @@
+/* =========================================================
+   Page 01 — Opening spread
+   ========================================================= */
+
+.opening {
+  padding: clamp(20px, 3vw, 36px) var(--gutter) clamp(36px, 5vw, 64px);
+}
+
+.opening__sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-areas:
+    "intro photo"
+    "intro contents";
+  align-items: start;
+  gap: 24px clamp(24px, 4vw, 56px);
+  max-width: var(--page-max);
+  min-height: min(92svh, 860px);
+  margin: 0 auto;
+  padding: clamp(96px, 12vw, 150px) clamp(22px, 5vw, 72px) clamp(130px, 14vw, 170px) clamp(48px, 7vw, 96px);
+  overflow: hidden;
+  border-radius: 3px 8px 6px 3px;
+  box-shadow:
+    0 1px 1px rgba(60, 40, 20, 0.15),
+    0 22px 40px -22px rgba(60, 40, 20, 0.55),
+    4px 4px 0 -1px #f1e8d6,
+    8px 8px 0 -2px #e5dac4;
+}
+
+/* Spiral binding (same as Page.css) */
+.opening__sheet::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 0;
+  z-index: 6;
+  width: 40px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='28'><circle cx='26' cy='14' r='4.2' fill='%233b322a' opacity='0.75'/><path d='M26 14 C 16 3, 3 5, 3 14 C 3 21, 12 23, 19 19' fill='none' stroke='%232a2522' stroke-width='3.2' stroke-linecap='round'/><path d='M25 13 C 16 5, 6 6, 5 12' fill='none' stroke='%23ffffff' stroke-opacity='0.45' stroke-width='1.2' stroke-linecap='round'/></svg>") left top / 40px 28px repeat-y;
+  pointer-events: none;
+}
+
+/* ---------- Sky ---------- */
+
+.opening__sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 220px;
+  pointer-events: none;
+}
+
+.opening__rainbow {
+  position: absolute;
+  top: 34px;
+  left: 30%;
+  width: clamp(120px, 16vw, 200px);
+}
+
+.opening__rainbow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: url(#wobble);
+}
+
+.opening__dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+
+.opening__dot--1 { top: 40px; left: 18%; }
+.opening__dot--2 { top: 92px; left: 54%; width: 8px; height: 8px; }
+.opening__dot--3 { top: 30px; right: 30%; width: 16px; height: 16px; }
+
+.opening__spark {
+  position: absolute;
+}
+
+.opening__spark--1 { top: 110px; left: 12%; }
+.opening__spark--2 { top: 60px; left: 62%; }
+.opening__spark--3 { top: 140px; right: 8%; }
+
+.opening__gloom {
+  position: absolute !important;
+  top: 22px;
+  left: 9%;
+  z-index: 3;
+}
+
+.opening__blink {
+  position: absolute !important;
+  top: 36px;
+  right: 12%;
+  z-index: 3;
+}
+
+/* ---------- Intro / name ---------- */
+
+.opening__intro {
+  grid-area: intro;
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  z-index: 2;
+}
+
+.opening__hello {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.opening__name {
+  display: flex;
+  margin: 0 0 0 -6px;
+  font-family: var(--font-doodle);
+  font-weight: normal;
+  font-size: clamp(5rem, 15vw, 11rem);
+  line-height: 0.95;
+}
+
+.opening__letter {
+  display: inline-block;
+  color: var(--c);
+  transform: rotate(var(--rot));
+  text-shadow: 3px 4px 0 var(--ink);
+  cursor: default;
+  transition: transform 0.35s var(--ease-wobble);
+}
+
+.opening__letter:hover {
+  transform: rotate(calc(var(--rot) * -2)) translateY(-14px) scale(1.12);
+}
+
+.opening__fullname {
+  margin-top: -6px;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  line-height: 1;
+  color: var(--ink);
+  transform: rotate(-2deg);
+}
+
+.opening__role {
+  max-width: 30ch;
+  margin-top: 10px;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+}
+
+.opening__role .marker {
+  font-weight: 700;
+}
+
+.opening__langs {
+  margin: -4px 0 0 14px;
+  font-size: 1.4rem;
+  transform: rotate(-3deg);
+}
+
+.opening__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+/* Inky sits beside the buttons, peeking at the name */
+.opening__inky {
+  position: absolute !important;
+  right: 0;
+  bottom: -24px;
+}
+
+/* ---------- Polaroid + notes ---------- */
+
+.opening__photo-area {
+  grid-area: photo;
+  position: relative;
+  justify-self: center;
+  width: min(100%, 340px);
+  margin-top: 10px;
+}
+
+.opening__polaroid-inner {
+  position: relative;
+  padding: 14px 14px 10px;
+  background: #fff;
+  box-shadow: var(--shadow-lift);
+  transform: rotate(4deg);
+  transition: transform 0.4s var(--ease-wobble);
+}
+
+.opening__polaroid-inner:hover {
+  transform: rotate(-1deg) scale(1.03);
+}
+
+.opening__polaroid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: contrast(1.04) saturate(0.95);
+}
+
+.opening__polaroid figcaption {
+  padding: 8px 4px 2px;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.opening__tape {
+  top: -14px;
+  left: 50%;
+  translate: -50% 0;
+  rotate: -4deg;
+}
+
+.opening__annot {
+  position: absolute;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.opening__annot--grad { top: -16px; left: -34%; transform: rotate(-8deg); }
+.opening__annot--from { bottom: -44px; left: -26%; transform: rotate(-4deg); font-size: 1.35rem; }
+.opening__annot--job { bottom: -112px; right: -4%; transform: rotate(4deg); text-align: right; }
+
+.opening__arrow {
+  position: absolute;
+  z-index: 3;
+}
+
+.opening__arrow--grad { top: 14px; left: -12%; transform: rotate(20deg); }
+
+
+/* ---------- Contents sticky note ---------- */
+
+.opening__contents {
+  grid-area: contents;
+  justify-self: center;
+  width: min(100%, 250px);
+  margin-top: 120px; /* clears the notes hanging under the polaroid */
+}
+
+.opening__contents > * {
+  position: relative;
+}
+
+.opening__contents-title {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.opening__contents ol {
+  display: grid;
+  margin-top: 6px;
+}
+
+.opening__contents button {
+  width: 100%;
+  padding: 2px 0;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: 1.35rem;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: transform 0.2s var(--ease-wobble), color 0.2s;
+}
+
+.opening__contents button span {
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+.opening__contents button:hover {
+  color: var(--tomato);
+  transform: translateX(6px) rotate(-1deg);
+}
+
+/* ---------- Ground ---------- */
+
+.opening__housey {
+  position: absolute !important;
+  bottom: 22px;
+  left: 6%;
+}
+
+.opening__noodle {
+  position: absolute !important;
+  right: 9%;
+  bottom: 18px;
+}
+
+.opening__scroll {
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  font-size: 1.4rem;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.opening__scroll-arrow {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  margin-left: -24px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 960px) {
+  .opening__sheet {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "intro"
+      "photo"
+      "contents";
+    justify-items: center;
+    padding-top: 150px;
+  }
+
+  .opening__intro {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .opening__actions {
+    justify-content: center;
+  }
+
+  .opening__inky {
+    top: -40px;
+    right: 0;
+  }
+
+  .opening__photo-area {
+    margin-top: 40px;
+  }
+
+  .opening__annot--grad { left: -24%; }
+
+  .opening__contents {
+    justify-self: center;
+    margin-top: 70px;
+  }
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 640px) {
+  .opening {
+    padding-inline: 10px;
+  }
+
+  .opening__sheet {
+    padding: 150px 18px 190px;
+  }
+
+  /* binding moves to the top on phones */
+  .opening__sheet::before {
+    top: 0;
+    bottom: auto;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    height: 40px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='40'><circle cx='14' cy='26' r='4' fill='%233b322a' opacity='0.75'/><path d='M14 26 C 3 16, 5 3, 14 3 C 21 3, 23 12, 19 19' fill='none' stroke='%232a2522' stroke-width='3' stroke-linecap='round'/></svg>");
+    background-size: 28px 40px;
+    background-repeat: repeat-x;
+  }
+
+  .opening__gloom { top: 46px; left: 2%; }
+  .opening__blink { top: 52px; right: 2%; }
+  .opening__rainbow { top: 70px; left: 36%; width: 100px; }
+  .opening__inky { display: none; }
+
+  .opening__actions .doodle-btn {
+    flex: 1 1 100%;
+  }
+
+  /* Notes can't hang off the sides on a phone: stack them under the photo */
+  .opening__photo-area {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: min(100%, 300px);
+  }
+
+  .opening__annot {
+    position: static;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .opening__polaroid {
+    margin-bottom: 14px;
+  }
+
+  .opening__arrow {
+    display: none;
+  }
+
+  .opening__housey { left: 4%; bottom: 60px; }
+  .opening__noodle { right: 2%; bottom: 60px; }
+  .opening__scroll { bottom: 26px; font-size: 1.2rem; }
+  .opening__scroll-arrow { display: none; }
+}
