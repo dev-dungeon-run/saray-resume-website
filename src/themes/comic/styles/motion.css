@@ -1,0 +1,115 @@
+/* =========================================================
+   Scroll-reveal + parallax styles.
+   JS (src/lib/motion.js) only sets the data-in attribute and
+   writes --py; all the actual animation is here.
+
+   Use on any element:
+     data-reveal="up | pop | slam | wipe | left | right | ink | draw"
+     style={{ "--d": "120ms" }}  → stagger delay
+   ========================================================= */
+
+[data-reveal] {
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.7s var(--ease-out),
+    clip-path 0.8s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+[data-reveal="up"] { opacity: 0; transform: translateY(48px); }
+[data-reveal="left"] { opacity: 0; transform: translateX(-70px) rotate(-3deg); }
+[data-reveal="right"] { opacity: 0; transform: translateX(70px) rotate(3deg); }
+
+/* Springy "pop" for stickers and bubbles */
+[data-reveal="pop"] {
+  opacity: 0;
+  transform: scale(0.4) rotate(var(--pop-rot, -10deg));
+  transition-timing-function: var(--ease-out), var(--ease-pop), var(--ease-out);
+}
+
+/* Big lettering slams onto the page */
+[data-reveal="slam"] {
+  opacity: 0;
+  transform: scale(2.4) rotate(-6deg);
+  transition-duration: 0.35s, 0.45s, 0.45s;
+  transition-timing-function: ease-in, cubic-bezier(0.5, 0, 0.75, 0), ease-in;
+}
+
+/* Panel drawn on from left to right, like turning a page.
+   Insets are negative so hard shadows and hover lifts aren't cropped. */
+[data-reveal="wipe"] { clip-path: inset(-40px 100% -40px -40px); }
+
+/* Ink spreading from the centre */
+[data-reveal="ink"] { clip-path: circle(0% at 50% 50%); }
+
+/* (Doodles are excluded so they can keep their own rotation/flip) */
+[data-reveal]:not([data-reveal="draw"])[data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal="wipe"][data-in] { clip-path: inset(-40px -40px -40px -40px); }
+[data-reveal="ink"][data-in] { clip-path: circle(150% at 50% 50%); }
+
+/* SVG doodles that draw themselves */
+[data-reveal="draw"] path,
+[data-reveal="draw"] polyline,
+[data-reveal="draw"] circle {
+  stroke-dasharray: var(--len, 600);
+  stroke-dashoffset: var(--len, 600);
+  transition: stroke-dashoffset 1.4s var(--ease-out) var(--d, 0ms);
+}
+
+[data-reveal="draw"][data-in] path,
+[data-reveal="draw"][data-in] polyline,
+[data-reveal="draw"][data-in] circle {
+  stroke-dashoffset: 0;
+}
+
+/* Parallax layers: --py comes from the scroll loop. Uses the
+   standalone `translate` property so it stacks with `transform`. */
+[data-parallax] {
+  translate: 0 var(--py, 0);
+  will-change: translate;
+}
+
+/* Gentle idle bob for floating decorations */
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 2deg)); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg) scale(1); }
+  50% { transform: rotate(3deg) scale(1.06); }
+}
+
+@keyframes spin-slow {
+  to { rotate: 360deg; }
+}
+
+/* ---------- Reduced motion: show everything, move nothing ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal] path,
+  [data-reveal] polyline,
+  [data-reveal] circle {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  [data-parallax] {
+    translate: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

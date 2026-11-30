@@ -1,12 +1,13 @@
 import { Routes, Route } from "react-router-dom";
-import ComicBook from "./ComicBook.jsx";
+import ThemeStage from "./themes/ThemeStage.jsx";
 
-// The portfolio is a single scrolling page. The router stays so old links
-// (e.g. #/resume) keep working — ComicBook scrolls them to the right chapter.
+// One portfolio, four themes. ThemeStage renders whichever theme is active;
+// every theme is a single scrolling page. The router stays so old links
+// (e.g. #/resume) keep working — each theme scrolls them to the right section.
 function App() {
   return (
     <Routes>
-      <Route path="*" element={<ComicBook />} />
+      <Route path="*" element={<ThemeStage />} />
     </Routes>
   );
 }

@@ -1,0 +1,207 @@
+/* =========================================================
+   Shared UI: sections, section headers, buttons, tags.
+   ========================================================= */
+
+/* ---------- Sections ---------- */
+
+.section {
+  position: relative;
+  padding: clamp(88px, 11vw, 140px) var(--gutter);
+}
+
+.section--dark {
+  color: var(--night-text);
+  background: var(--night);
+}
+
+.container {
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+/* Section header: an index + label in mono, then the title */
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.32fr) 1fr;
+  gap: 24px clamp(24px, 4vw, 56px);
+  align-items: end;
+  margin-bottom: clamp(44px, 6vw, 72px);
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section--dark .section-head {
+  border-color: var(--night-line);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section--dark .eyebrow {
+  color: var(--night-muted);
+}
+
+.eyebrow__index {
+  color: var(--accent);
+}
+
+.section--dark .eyebrow__index {
+  color: var(--accent-on-dark);
+}
+
+.section-title {
+  font: 600 clamp(2.1rem, 4.6vw, 3.5rem) / 1.04 var(--font-head);
+  letter-spacing: -0.03em;
+}
+
+/* Serif italic accent inside headings */
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.section-lede {
+  grid-column: 2;
+  max-width: 58ch;
+  color: var(--ink-2);
+}
+
+.section--dark .section-lede {
+  color: var(--night-muted);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  --btn-bg: var(--ink);
+  --btn-fg: #fff;
+  --btn-border: var(--ink);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 20px;
+  font: 500 0.95rem/1 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.btn:hover {
+  --btn-bg: var(--accent);
+  --btn-border: var(--accent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn svg {
+  flex-shrink: 0;
+  font-size: 0.85em;
+  transition: transform 0.3s var(--ease);
+}
+
+.btn:hover .btn__arrow {
+  transform: translate(2px, -2px);
+}
+
+.btn:hover .btn__down {
+  transform: translateY(2px);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-border: var(--line-strong);
+}
+
+.btn--ghost:hover {
+  --btn-bg: transparent;
+  --btn-fg: var(--accent);
+  --btn-border: var(--accent);
+}
+
+/* On dark backgrounds */
+.btn--light {
+  --btn-bg: #fff;
+  --btn-fg: var(--ink);
+  --btn-border: #fff;
+}
+
+.btn--light:hover {
+  --btn-bg: var(--accent);
+  --btn-fg: #fff;
+  --btn-border: var(--accent);
+}
+
+.btn--ghost-dark {
+  --btn-bg: transparent;
+  --btn-fg: var(--night-text);
+  --btn-border: rgba(226, 232, 240, 0.28);
+}
+
+.btn--ghost-dark:hover {
+  --btn-bg: transparent;
+  --btn-fg: #fff;
+  --btn-border: var(--accent-on-dark);
+}
+
+/* ---------- Tags ---------- */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font: 500 0.78rem/1.3 var(--font-mono);
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.section--dark .tag {
+  color: var(--night-text);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--night-line);
+}
+
+/* Link with an animated underline */
+.link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+  transition: background-size 0.35s var(--ease), color 0.2s;
+}
+
+.link:hover {
+  color: var(--accent);
+  background-size: 100% 1px;
+}
+
+@media (max-width: 760px) {
+  .section-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .section-lede {
+    grid-column: 1;
+  }
+}

@@ -1,0 +1,196 @@
+/* =========================================================
+   Scroll-reveal + parallax styles.
+   JS (src/lib/motion.js) only sets the data-in attribute and
+   writes --py; all the actual animation is here.
+
+   Use on any element:
+     data-reveal="up | pop | slam | wipe | left | right | ink | draw"
+     style={{ "--d": "120ms" }}  → stagger delay
+   ========================================================= */
+
+[data-reveal] {
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.7s var(--ease-out),
+    clip-path 0.8s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+[data-reveal="up"] { opacity: 0; transform: translateY(48px); }
+[data-reveal="left"] { opacity: 0; transform: translateX(-70px) rotate(-3deg); }
+[data-reveal="right"] { opacity: 0; transform: translateX(70px) rotate(3deg); }
+
+/* Springy "pop" for stickers and bubbles */
+[data-reveal="pop"] {
+  opacity: 0;
+  transform: scale(0.4) rotate(var(--pop-rot, -10deg));
+  transition-timing-function: var(--ease-out), var(--ease-pop), var(--ease-out);
+}
+
+/* Big lettering slams onto the page */
+[data-reveal="slam"] {
+  opacity: 0;
+  transform: scale(2.4) rotate(-6deg);
+  transition-duration: 0.35s, 0.45s, 0.45s;
+  transition-timing-function: ease-in, cubic-bezier(0.5, 0, 0.75, 0), ease-in;
+}
+
+/* Panel drawn on from left to right, like turning a page.
+   Insets are negative so hard shadows and hover lifts aren't cropped. */
+[data-reveal="wipe"] { clip-path: inset(-40px 100% -40px -40px); }
+
+/* Ink spreading from the centre */
+[data-reveal="ink"] { clip-path: circle(0% at 50% 50%); }
+
+/* (Doodles and handwriting only animate stroke/clip, so they keep their own rotation) */
+[data-reveal]:not([data-reveal="draw"]):not([data-reveal="write"])[data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal="wipe"][data-in] { clip-path: inset(-40px -40px -40px -40px); }
+[data-reveal="ink"][data-in] { clip-path: circle(150% at 50% 50%); }
+
+/* Handwriting: revealed left→right in small jumps, like a pen moving */
+[data-reveal="write"] {
+  clip-path: inset(-20px 100% -20px -20px);
+  transition: clip-path 1.3s steps(16, end) var(--d, 0ms);
+}
+
+[data-reveal="write"][data-in] { clip-path: inset(-20px -20px -20px -20px); }
+
+/* A scrap of paper dropped onto the page */
+[data-reveal="drop"] {
+  opacity: 0;
+  transform: translateY(-70px) rotate(var(--drop-rot, -9deg)) scale(1.06);
+  transition-timing-function: var(--ease-out), var(--ease-pop), var(--ease-out);
+  transition-duration: 0.45s, 0.8s, 0.8s;
+}
+
+/* Something slides in from off the page, collage-style */
+[data-reveal="slide"] {
+  opacity: 0;
+  transform: translateX(var(--slide-x, -120px)) rotate(var(--slide-rot, -6deg));
+}
+
+/* "Line boil": the frame-by-frame jitter of hand-drawn animation */
+@keyframes boil {
+  0%, 100% { transform: rotate(var(--rot, 0deg)) translate(0, 0); }
+  33% { transform: rotate(calc(var(--rot, 0deg) + 0.8deg)) translate(0.5px, -0.5px); }
+  66% { transform: rotate(calc(var(--rot, 0deg) - 0.6deg)) translate(-0.5px, 0.5px); }
+}
+
+.boil {
+  animation: boil 0.5s steps(1) infinite;
+}
+
+@keyframes float-around {
+  0%, 100% { transform: translate(0, 0) rotate(var(--rot, 0deg)); }
+  25% { transform: translate(6px, -10px) rotate(calc(var(--rot, 0deg) + 4deg)); }
+  50% { transform: translate(-4px, -16px) rotate(calc(var(--rot, 0deg) - 2deg)); }
+  75% { transform: translate(-8px, -6px) rotate(calc(var(--rot, 0deg) + 2deg)); }
+}
+
+@keyframes jelly {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(1.12, 0.88); }
+  50% { transform: scale(0.92, 1.08); }
+  70% { transform: scale(1.04, 0.96); }
+}
+
+/* SVG doodles that draw themselves */
+[data-reveal="draw"] path,
+[data-reveal="draw"] polyline,
+[data-reveal="draw"] circle {
+  stroke-dasharray: var(--len, 600);
+  stroke-dashoffset: var(--len, 600);
+  transition: stroke-dashoffset 1.4s var(--ease-out) var(--d, 0ms);
+}
+
+[data-reveal="draw"][data-in] path,
+[data-reveal="draw"][data-in] polyline,
+[data-reveal="draw"][data-in] circle {
+  stroke-dashoffset: 0;
+}
+
+/* Parallax layers: --py comes from the scroll loop. Uses the
+   standalone `translate` property so it stacks with `transform`. */
+[data-parallax] {
+  translate: 0 var(--py, 0);
+  will-change: translate;
+}
+
+/* Gentle idle bob for floating decorations */
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 2deg)); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-3deg) scale(1); }
+  50% { transform: rotate(3deg) scale(1.06); }
+}
+
+@keyframes spin-slow {
+  to { rotate: 360deg; }
+}
+
+/* ---------- Reduced motion: show everything, move nothing ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal] path,
+  [data-reveal] polyline,
+  [data-reveal] circle {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+
+  [data-parallax] {
+    translate: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Creature motion ---------- */
+
+/* Drifting through the air like something with no bones */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(var(--rot, 0deg)); }
+  33% { transform: translate(10px, -14px) rotate(calc(var(--rot, 0deg) + 5deg)); }
+  66% { transform: translate(-8px, -6px) rotate(calc(var(--rot, 0deg) - 4deg)); }
+}
+
+/* Side-to-side waddle for walking creatures */
+@keyframes waddle {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(-4px); }
+}
+
+/* A big squish, used when creatures are clicked */
+@keyframes squish {
+  0%, 100% { transform: scale(1, 1); }
+  20% { transform: scale(1.18, 0.82); }
+  45% { transform: scale(0.88, 1.14); }
+  70% { transform: scale(1.05, 0.96); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .waddle {
+    animation: none !important;
+  }
+}

@@ -1,5 +1,5 @@
 // ============================================================
-// All portfolio content lives here. Edit this file to update
+// All portfolio content lives here, shared by every theme. Edit this file to update
 // the site — the components only decide how it's presented.
 // ============================================================
 
@@ -96,11 +96,13 @@ export const INTERESTS = [
 
 // ---------- Chapter 2: Skills ----------
 // `icon` keys map to logos in src/components/TechIcon.jsx
+// (`sfx` and `color` are flavour text / accent colours used by the design)
 
 export const SKILL_GROUPS = [
   {
     title: "Programming Languages",
     sfx: "CODE!",
+    object: "pencils", // hand-drawn object on its Toolbox scrap
     color: "red",
     items: [
       { name: "Python", icon: "python" },
@@ -114,6 +116,7 @@ export const SKILL_GROUPS = [
   {
     title: "Frameworks & Technologies",
     sfx: "BUILD!",
+    object: "plant", // hand-drawn object on its Toolbox scrap
     color: "blue",
     items: [
       { name: "React", icon: "react" },
@@ -124,6 +127,7 @@ export const SKILL_GROUPS = [
   {
     title: "Development Tools",
     sfx: "SHIP!",
+    object: "toolbox", // hand-drawn object on its Toolbox scrap
     color: "yellow",
     items: [
       { name: "Git", icon: "git" },
@@ -136,6 +140,7 @@ export const SKILL_GROUPS = [
   {
     title: "Databases",
     sfx: "STORE!",
+    object: "jars", // hand-drawn object on its Toolbox scrap
     color: "purple",
     items: [
       { name: "MySQL / MariaDB", icon: "mysql" },
@@ -146,6 +151,7 @@ export const SKILL_GROUPS = [
   {
     title: "Design Tools",
     sfx: "DRAW!",
+    object: "palette", // hand-drawn object on its Toolbox scrap
     color: "pink",
     items: [
       { name: "Adobe Photoshop", icon: "adobe" },
@@ -157,12 +163,14 @@ export const SKILL_GROUPS = [
   {
     title: "Game Development",
     sfx: "PLAY!",
+    object: "gamepad", // hand-drawn object on its Toolbox scrap
     color: "green",
     items: [{ name: "Unity", icon: "unity" }],
   },
   {
     title: "Testing",
     sfx: "TEST!",
+    object: "magnifier", // hand-drawn object on its Toolbox scrap
     color: "orange",
     items: [
       { name: "Jest", icon: "jest" },
@@ -173,7 +181,7 @@ export const SKILL_GROUPS = [
 ];
 
 // ---------- Chapter 3: Projects ----------
-// status: "live" shows the link; "soon" shows a "Next Issue" panel without a link.
+// status: "live" shows the link; "soon" is a placeholder each theme shows as "coming soon" (no link).
 // description / contribution: fill these in and they appear on the panel automatically.
 //   TODO(Saray): add a short description and your role for each project.
 
@@ -203,10 +211,10 @@ export const MISSIONS = [
     contribution: "",
   },
   // Placeholder slots from the original site — no project yet, so no link.
-  { id: "next-1", title: "Untitled Mission", tech: [], image: rooftopArt, status: "soon" },
-  { id: "next-2", title: "Untitled Mission", tech: [], image: wellArt, status: "soon" },
-  { id: "next-3", title: "Untitled Mission", tech: [], image: deskMonsterArt, status: "soon" },
-  { id: "next-4", title: "Untitled Mission", tech: [], image: heroGirlArt, status: "soon" },
+  { id: "next-1", title: "Untitled project", tech: [], image: rooftopArt, status: "soon" },
+  { id: "next-2", title: "Untitled project", tech: [], image: wellArt, status: "soon" },
+  { id: "next-3", title: "Untitled project", tech: [], image: deskMonsterArt, status: "soon" },
+  { id: "next-4", title: "Untitled project", tech: [], image: heroGirlArt, status: "soon" },
 ];
 
 // ---------- Chapter 4: Education + work ----------
@@ -291,16 +299,4 @@ export const FUN_FACTS = [
   "Rain instantly improves my mood",
   "I like learning about tea and random health benefits 🍵",
   "I’m slightly allergic to cats—which feels unfair honestly",
-];
-
-// ---------- Navigation ----------
-
-export const CHAPTERS = [
-  { id: "cover", label: "Cover", short: "#01" },
-  { id: "origin", label: "Origin", short: "1" },
-  { id: "powers", label: "Powers", short: "2" },
-  { id: "missions", label: "Missions", short: "3" },
-  { id: "journey", label: "Journey", short: "4" },
-  { id: "bubbles", label: "Bubbles", short: "5" },
-  { id: "contact", label: "Contact", short: "6" },
 ];

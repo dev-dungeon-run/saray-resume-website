@@ -1,0 +1,153 @@
+/* =========================================================
+   04 — Experience & Education
+   ========================================================= */
+
+.experience {
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+}
+
+.xp__columns {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(40px, 6vw, 88px);
+  align-items: start;
+}
+
+.xp__group {
+  margin-bottom: 8px;
+  font: 500 0.72rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.xp__list {
+  border-top: 1px solid var(--ink);
+}
+
+.xp__item {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.xp__when {
+  padding-top: 4px;
+  font: 400 0.8rem/1.5 var(--font-mono);
+  color: var(--muted);
+}
+
+.xp__role {
+  font: 600 1.3rem/1.2 var(--font-head);
+  letter-spacing: -0.02em;
+}
+
+.xp__org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.xp__badge {
+  padding: 2px 8px;
+  font: 500 0.68rem var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.xp__badge--live {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+
+.xp__points {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.xp__points li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.xp__points li::before {
+  content: "";
+  position: absolute;
+  top: 0.75em;
+  left: 0;
+  width: 8px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.xp__place {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* ---------- Earlier roles ---------- */
+
+.xp__subgroup {
+  margin: 40px 0 8px;
+  font: 500 0.72rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.xp__earlier {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.xp__earlier li {
+  padding: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.xp__earlier h5 {
+  margin: 0 0 6px;
+  font: 600 1rem var(--font-head);
+}
+
+.xp__earlier p {
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+/* ---------- Tablet + phone ---------- */
+
+@media (max-width: 980px) {
+  .xp__columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .xp__item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .xp__earlier {
+    grid-template-columns: 1fr;
+  }
+}

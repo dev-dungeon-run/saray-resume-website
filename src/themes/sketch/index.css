@@ -1,0 +1,152 @@
+/* =========================================================
+   Global base + design tokens for "Saray's Sketchbook".
+   Paper, tape and marker utilities live in styles/sketch.css;
+   scroll/reveal animations in styles/motion.css.
+   ========================================================= */
+
+:root {
+  /* Lettering */
+  --font-doodle: "Rubik Doodle Shadow", "Caveat", cursive;
+  --font-hand: "Caveat", "Patrick Hand", cursive;
+  --font-body: "Patrick Hand", "Segoe Print", "Comic Sans MS", system-ui, sans-serif;
+
+  /* Marker palette (pulled from the sketchbook references) */
+  --ink: #1d1a1a;
+  --ink-soft: #4a4442;
+  --paper: #f6efe2;
+  --paper-light: #fbf7ef;
+  --kraft: #d9b98c;
+  --kraft-dark: #c49c68;
+  --powder: #bfe3ee;
+  --blush: #f7c9d6;
+  --tomato: #e4513a;
+  --pink: #f294b3;
+  --mint: #74cbb6;
+  --teal: #3a9d8f;
+  --mustard: #e7ae35;
+  --sky: #8cc6e8;
+  --lilac: #b9a3e3;
+  --grass: #9ccc65;
+
+  /* Lines + shadows: soft, like paper lying on paper */
+  --line: 2.5px solid var(--ink);
+  --shadow-paper: 0 1px 1px rgba(60, 40, 20, 0.12), 0 8px 18px -8px rgba(60, 40, 20, 0.35);
+  --shadow-lift: 0 2px 2px rgba(60, 40, 20, 0.14), 0 18px 30px -12px rgba(60, 40, 20, 0.45);
+
+  /* A hand-drawn, never-quite-round border radius */
+  --wonky: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  --wonky-2: 20px 240px 18px 220px / 220px 20px 240px 18px;
+
+  /* Layout */
+  --page-max: 1180px;
+  --gutter: clamp(16px, 4vw, 48px);
+
+  /* Motion */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-wobble: cubic-bezier(0.5, 1.8, 0.5, 0.8);
+
+  color-scheme: light;
+  font: 19px/1.55 var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #e9dfcd;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px dashed var(--tomato);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--mustard);
+  color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 2000;
+  padding: 6px 14px;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  background: var(--mustard);
+  border: var(--line);
+  border-radius: var(--wonky);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

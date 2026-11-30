@@ -1,0 +1,417 @@
+/* =========================================================
+   Location 2 — The Field Guide (a calm, papery page)
+   ========================================================= */
+
+.field {
+  --title-c: var(--teal);
+}
+
+.field__dots {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  --dot: rgba(90, 33, 49, 0.08);
+  --dot-size: 14px;
+}
+
+.field .scene-intro {
+  color: var(--ink-soft);
+}
+
+.field__subhead {
+  margin-bottom: 12px;
+  font-family: var(--font-hand);
+  font-weight: normal;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--maroon);
+}
+
+.field__subhead--big {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+/* ---------- Specimen jar + entry card ---------- */
+
+.field__entry {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.7fr) 1.3fr;
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+.field__jar {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 300px);
+}
+
+.field__jar-lid {
+  width: 70%;
+  height: 34px;
+  margin: 0 auto -6px;
+  background: repeating-linear-gradient(90deg, var(--mauve) 0 8px, var(--lavender) 8px 14px);
+  border: var(--line);
+  border-radius: 10px 10px 4px 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.field__jar-glass {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: rgba(159, 201, 217, 0.4);
+  border: var(--line-thick);
+  border-radius: 34px 34px 48px 48px;
+  box-shadow: var(--shadow), inset 14px 0 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.4s var(--ease-goo);
+}
+
+.field__jar:hover .field__jar-glass {
+  animation: squish 0.7s var(--ease-out);
+}
+
+/* The portrait floats in green-teal preserving liquid */
+.field__jar-glass img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.25) saturate(1.1) hue-rotate(-10deg);
+  mix-blend-mode: multiply;
+  animation: float-in-jar 6s ease-in-out infinite;
+}
+
+.field__jar-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 10%, rgba(79, 176, 163, 0.35) 55%, rgba(36, 88, 79, 0.45));
+  pointer-events: none;
+}
+
+@keyframes float-in-jar {
+  0%, 100% { transform: translateY(0) rotate(-1deg) scale(1.04); }
+  50% { transform: translateY(-8px) rotate(1.5deg) scale(1.04); }
+}
+
+.field__bubble {
+  position: absolute;
+  bottom: -10px;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid rgba(43, 26, 32, 0.6);
+  border-radius: 50%;
+  animation: rise 4s ease-in infinite;
+}
+
+.field__bubble--1 { left: 20%; }
+.field__bubble--2 { left: 62%; width: 9px; height: 9px; animation-delay: -1.4s; }
+.field__bubble--3 { left: 80%; width: 11px; height: 11px; animation-delay: -2.6s; }
+
+.field__jar:hover .field__bubble {
+  animation-duration: 1.4s;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-380px) translateX(10px); opacity: 0; }
+}
+
+.field__jar-label {
+  position: absolute;
+  bottom: 18%;
+  left: 50%;
+  z-index: 3;
+  width: 72%;
+  padding: 6px 10px 8px;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  line-height: 1.15;
+  text-align: center;
+  background: var(--butter);
+  border: 2.5px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.field__card {
+  background: #fffaf0;
+}
+
+.field__stats {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.field__stats div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed rgba(43, 26, 32, 0.2);
+}
+
+.field__stats dt {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--teal-dark);
+}
+
+.field__stats dd {
+  font-weight: 700;
+}
+
+.field__latin {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.field__calls {
+  display: grid;
+  gap: 12px;
+}
+
+.field__calls li {
+  display: grid;
+  grid-template-columns: 120px 80px 1fr;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.field__call {
+  font-family: var(--font-blob);
+  font-size: 1.3rem;
+  color: var(--hotpink);
+}
+
+.field__call-name {
+  font-weight: 800;
+}
+
+.field__meter {
+  height: 14px;
+  overflow: hidden;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+}
+
+.field__meter span {
+  display: block;
+  width: var(--level);
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, var(--teal) 0 6px, var(--sage) 6px 12px);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease-out) 0.4s;
+}
+
+[data-in] .field__meter span {
+  transform: scaleX(1);
+}
+
+.field__call-level {
+  grid-column: 2 / -1;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Field notes ---------- */
+
+.field__notes {
+  position: relative;
+  max-width: 780px;
+  margin: clamp(70px, 9vw, 110px) 0 0 auto;
+}
+
+.field__note-list {
+  display: grid;
+  gap: 18px;
+}
+
+.field__note-list li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 14px;
+  align-items: baseline;
+}
+
+.field__note-num {
+  font-family: var(--font-blob);
+  font-size: 1.5rem;
+  color: var(--bubblegum);
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+.field__note-list p {
+  font-size: clamp(1.05rem, 1.8vw, 1.18rem);
+}
+
+.field__note-caption {
+  font-family: var(--font-hand);
+  font-style: normal;
+  font-size: 1.25em;
+  color: var(--teal-dark);
+}
+
+.field__swirl {
+  position: absolute;
+  top: -10px;
+  left: -90px;
+}
+
+/* ---------- Traits ---------- */
+
+.field__traits {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(28px, 5vw, 60px);
+  margin-top: clamp(60px, 8vw, 100px);
+}
+
+.field__behaviours {
+  display: grid;
+  gap: 8px;
+}
+
+.field__behaviours li {
+  position: relative;
+  padding-left: 30px;
+  font-weight: 700;
+}
+
+/* tiny eyeball bullets */
+.field__behaviours li::before {
+  content: "";
+  position: absolute;
+  top: 0.35em;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 60% 55%, var(--ink) 0 3.5px, var(--cream) 4px);
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.field__attract {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.field__attract .tag {
+  transform: rotate(var(--tilt));
+  transition: transform 0.3s var(--ease-goo), background-color 0.2s;
+}
+
+.field__attract .tag:hover {
+  background: var(--chartreuse);
+  transform: rotate(calc(var(--tilt) * -2)) scale(1.08);
+}
+
+/* ---------- Specimen tags ---------- */
+
+.field__quirks {
+  margin-top: clamp(70px, 9vw, 110px);
+}
+
+.field__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px 20px;
+}
+
+.field__tag {
+  position: relative;
+  max-width: 250px;
+  padding: 14px 18px 14px 34px;
+  font-size: 1rem;
+  line-height: 1.4;
+  background: var(--tag);
+  border: var(--line);
+  border-radius: 6px 22px 22px 6px;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(var(--tilt));
+  transform-origin: 12px 50%;
+  transition: transform 0.4s var(--ease-goo);
+}
+
+/* the tag's hole + string */
+.field__tag::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 12px;
+  height: 12px;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.field__tag::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -26px;
+  width: 34px;
+  height: 2px;
+  background: var(--ink);
+  transform: rotate(-20deg);
+}
+
+.field__tag:hover {
+  transform: rotate(calc(var(--tilt) * -1.8));
+}
+
+/* ---------- Tablet + phone ---------- */
+
+@media (max-width: 860px) {
+  .field__entry,
+  .field__traits {
+    grid-template-columns: 1fr;
+  }
+
+  .field__swirl {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .field__stats div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .field__calls li {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .field__meter {
+    grid-column: 1 / -1;
+  }
+
+  .field__call-level {
+    grid-column: 1 / -1;
+  }
+
+  .field__note-list li {
+    grid-template-columns: 38px 1fr;
+  }
+
+  .field__tag {
+    max-width: none;
+  }
+
+  .field__tag::after {
+    display: none;
+  }
+}

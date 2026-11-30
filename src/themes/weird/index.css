@@ -1,0 +1,156 @@
+/* =========================================================
+   Global base + design tokens for "The Weirdlands".
+   World utilities (textures, goo, labels, buttons) live in
+   styles/world.css; scroll/reveal animations in styles/motion.css.
+   ========================================================= */
+
+:root {
+  /* Lettering */
+  --font-blob: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-hand: "Gochi Hand", "Comic Sans MS", cursive;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+
+  /* Palette pulled from the creature-pile reference */
+  --ink: #2b1a20;          /* dark brown-maroon outlines, never pure black */
+  --ink-soft: #5b4048;
+  --cream: #f5e7cf;
+  --cream-2: #efd9b4;
+  --salmon: #f0a089;
+  --flesh: #e9b39a;
+  --bubblegum: #e8758f;
+  --hotpink: #d63a6a;
+  --chartreuse: #d4cf4c;
+  --butter: #ead775;
+  --teal: #4fb0a3;
+  --teal-dark: #24584f;
+  --sage: #8fbf8a;
+  --frog: #5fae5c;
+  --frog-dark: #3f7f3f;
+  --mauve: #8a7898;
+  --lavender: #b9a8cc;
+  --maroon: #5a2131;
+  --plum: #3b2340;
+  --orange: #e98a4f;
+  --sky: #9fc9d9;
+
+  /* Lines + shadows */
+  --line: 3px solid var(--ink);
+  --line-thick: 5px solid var(--ink);
+  --shadow: 5px 6px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --blobby: 58% 42% 55% 45% / 47% 56% 44% 53%;
+
+  /* Layout */
+  --page-max: 1180px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --nav-h: 68px;
+
+  /* Motion */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-goo: cubic-bezier(0.5, 1.7, 0.45, 0.85);
+
+  color-scheme: light;
+  font: 500 18px/1.6 var(--font-body);
+  color: var(--ink);
+  background: var(--plum);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--plum);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px dashed var(--chartreuse);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: var(--chartreuse);
+  color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 3000;
+  padding: 6px 16px;
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  background: var(--chartreuse);
+  border: var(--line);
+  border-radius: 999px;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

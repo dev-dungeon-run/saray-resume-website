@@ -1,0 +1,236 @@
+/* =========================================================
+   Theme switcher. Every theme restyles it by setting these
+   custom properties in its own stylesheet (see each theme's
+   styles.css); the values after the commas are fallbacks.
+
+   --ts-font, --ts-fg, --ts-bg, --ts-panel-bg, --ts-panel-fg,
+   --ts-muted, --ts-accent, --ts-border, --ts-radius, --ts-shadow
+   ========================================================= */
+
+.ts {
+  position: relative;
+  flex-shrink: 0;
+  font-family: var(--ts-font, system-ui, sans-serif);
+}
+
+.ts__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px 6px 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--ts-fg, #111);
+  cursor: pointer;
+  background: var(--ts-bg, transparent);
+  border: var(--ts-border, 1px solid currentColor);
+  border-radius: var(--ts-radius, 999px);
+  box-shadow: var(--ts-button-shadow, none);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.ts__button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.ts__button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.ts__icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.5s ease;
+}
+
+.ts__button:hover .ts__icon,
+.ts.is-open .ts__icon {
+  transform: rotate(90deg);
+}
+
+.ts__button-current {
+  opacity: 0.7;
+}
+
+.ts__button-current::before {
+  content: "·";
+  margin-right: 6px;
+}
+
+/* ---------- Panel ---------- */
+
+.ts__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 3000;
+  width: min(380px, calc(100vw - 24px));
+  padding: 16px;
+  color: var(--ts-panel-fg, #111);
+  text-align: left;
+  background: var(--ts-panel-bg, #fff);
+  border: var(--ts-border, 1px solid rgba(0, 0, 0, 0.15));
+  border-radius: var(--ts-panel-radius, 14px);
+  box-shadow: var(--ts-shadow, 0 24px 48px -16px rgba(0, 0, 0, 0.35));
+  animation: ts-in 0.22s ease-out;
+}
+
+/* Open to the left edge when the button sits on the left */
+.ts--align-left .ts__panel {
+  right: auto;
+  left: 0;
+}
+
+@keyframes ts-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.ts__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ts__subtitle {
+  margin: 2px 0 12px;
+  font-size: 0.85rem;
+  color: var(--ts-muted, #666);
+}
+
+.ts__options {
+  display: grid;
+  gap: 6px;
+}
+
+.ts__option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: calc(var(--ts-panel-radius, 14px) * 0.7);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.ts__option:hover,
+.ts__option:focus-visible {
+  background: var(--ts-hover, rgba(0, 0, 0, 0.05));
+}
+
+.ts__option.is-selected {
+  border-color: var(--ts-accent, #3d5afe);
+  background: var(--ts-hover, rgba(0, 0, 0, 0.05));
+}
+
+/* Four overlapping colour dots */
+.ts__swatches {
+  display: flex;
+}
+
+.ts__swatches i {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ts-panel-bg, #fff);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.ts__swatches i + i {
+  margin-left: -7px;
+}
+
+.ts__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ts__name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ts__num {
+  font-size: 0.75rem;
+  opacity: 0.55;
+}
+
+.ts__blurb {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--ts-muted, #666);
+}
+
+.ts__check {
+  width: 1.2em;
+  font-weight: 700;
+  color: var(--ts-accent, #3d5afe);
+  text-align: center;
+}
+
+/* ---------- Small screens: a bottom sheet ---------- */
+
+@media (max-width: 640px) {
+  .ts__button-current {
+    display: none;
+  }
+
+  .ts__panel,
+  .ts--align-left .ts__panel {
+    position: fixed;
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    animation: ts-up 0.25s ease-out;
+  }
+
+  @keyframes ts-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Very small screens: icon-only button ("Theme" stays readable to screen readers) */
+@media (max-width: 480px) {
+  .ts__button {
+    min-width: 42px;
+    padding: 6px 10px;
+    justify-content: center;
+  }
+
+  .ts__button-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts__panel,
+  .ts__icon {
+    animation: none;
+    transition: none;
+  }
+}

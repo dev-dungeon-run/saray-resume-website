@@ -1,0 +1,48 @@
+/* =========================================================
+   Theme switching: the curtain that hides the swap.
+   (Shared by every theme; deliberately self-contained.)
+   ========================================================= */
+
+.theme-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  pointer-events: all;
+}
+
+/* Four stripes in the incoming theme's colours sweep across */
+.theme-curtain span {
+  background: var(--c);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: curtain-in 0.38s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+.theme-curtain.is-out span {
+  transform: scaleY(1);
+  transform-origin: bottom;
+  animation: curtain-out 0.38s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+@keyframes curtain-in {
+  to { transform: scaleY(1); }
+}
+
+@keyframes curtain-out {
+  to { transform: scaleY(0); }
+}
+
+/* Screen-reader announcement of the new theme */
+.theme-announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

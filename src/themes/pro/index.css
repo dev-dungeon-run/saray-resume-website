@@ -1,0 +1,158 @@
+/* =========================================================
+   Global base + design tokens — "Professional" theme.
+   Shared UI pieces (buttons, labels, section headers) live in
+   styles/ui.css; reveal animations in styles/motion.css.
+   ========================================================= */
+
+:root {
+  /* Type */
+  --font-head: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Light surfaces */
+  --paper: #f5f4f0;
+  --paper-2: #ecebe5;
+  --card: #fbfaf7;
+  --line: #d9d7cf;
+  --line-strong: #bdbab0;
+
+  /* Ink */
+  --ink: #0e1420;
+  --ink-2: #39404d;
+  --muted: #6b7280;
+
+  /* Dark surfaces */
+  --night: #0b1220;
+  --night-2: #121b2d;
+  --night-line: rgba(226, 232, 240, 0.12);
+  --night-text: #e6e9ef;
+  --night-muted: #93a0b5;
+
+  /* The one accent */
+  --accent: #3d5afe;
+  --accent-soft: rgba(61, 90, 254, 0.1);
+  --accent-on-dark: #8ea2ff;
+
+  /* Code colours (terminal card) */
+  --code-key: #8ea2ff;
+  --code-str: #b7e4a7;
+  --code-num: #f5c27a;
+  --code-punct: #6b7a92;
+
+  /* Layout */
+  --page-max: 1200px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --nav-h: 64px;
+  --radius: 14px;
+  --radius-sm: 8px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+  font: 400 17px/1.65 var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--paper);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 3000;
+  padding: 8px 14px;
+  font: 500 0.85rem var(--font-mono);
+  color: #fff;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
