@@ -160,3 +160,37 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Creature motion ---------- */
+
+/* Drifting through the air like something with no bones */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(var(--rot, 0deg)); }
+  33% { transform: translate(10px, -14px) rotate(calc(var(--rot, 0deg) + 5deg)); }
+  66% { transform: translate(-8px, -6px) rotate(calc(var(--rot, 0deg) - 4deg)); }
+}
+
+/* Side-to-side waddle for walking creatures */
+@keyframes waddle {
+  0%, 100% { transform: rotate(-5deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(-4px); }
+}
+
+/* A big squish, used when creatures are clicked */
+@keyframes squish {
+  0%, 100% { transform: scale(1, 1); }
+  20% { transform: scale(1.18, 0.82); }
+  45% { transform: scale(0.88, 1.14); }
+  70% { transform: scale(1.05, 0.96); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift,
+  .waddle {
+    animation: none !important;
+  }
+}

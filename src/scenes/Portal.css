@@ -1,0 +1,433 @@
+/* =========================================================
+   Location 1 — The Portal (hero landscape)
+   ========================================================= */
+
+.portal {
+  position: relative;
+  min-height: max(100svh, 760px);
+  padding: calc(var(--nav-h) + 40px) var(--gutter) 200px;
+  overflow: hidden;
+  color: var(--cream);
+  background: linear-gradient(180deg, var(--plum) 0%, #6b3f6b 30%, var(--bubblegum) 62%, var(--salmon) 78%, var(--butter) 100%);
+}
+
+/* ---------- Sky ---------- */
+
+.portal__sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.portal__planet {
+  position: absolute;
+  top: 16%;
+  left: 6%;
+  width: clamp(70px, 9vw, 120px);
+  aspect-ratio: 1;
+}
+
+.portal__planet span {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 32% 30%, var(--butter), var(--orange) 60%, var(--maroon));
+  border: var(--line);
+  border-radius: 50%;
+}
+
+/* Saturn-ish ring */
+.portal__planet::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  left: -32%;
+  width: 164%;
+  height: 26%;
+  border: 4px solid var(--chartreuse);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.portal__star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--cream);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--cream);
+  animation: wiggle 2.6s ease-in-out infinite;
+}
+
+.portal__star--1 { top: 12%; left: 38%; }
+.portal__star--2 { top: 24%; left: 58%; width: 4px; height: 4px; animation-delay: -1s; }
+.portal__star--3 { top: 8%; right: 18%; animation-delay: -0.4s; }
+.portal__star--4 { top: 30%; right: 6%; width: 8px; height: 8px; animation-delay: -1.7s; }
+
+/* ---------- Hills ---------- */
+
+.portal__hills {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.portal__hills--back {
+  bottom: 120px;
+  height: 260px;
+}
+
+.portal__hills--mid {
+  bottom: 40px;
+  height: 260px;
+  z-index: 2;
+}
+
+.portal__ground {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 110px;
+  background: var(--chartreuse);
+  background-image: radial-gradient(rgba(43, 26, 32, 0.22) 28%, transparent 31%);
+  background-size: 11px 11px;
+  border-top: var(--line-thick);
+}
+
+/* ---------- The portal ---------- */
+
+.portal__hole-wrap {
+  position: absolute;
+  top: 16%;
+  right: 10%;
+  z-index: 1;
+  width: clamp(220px, 28vw, 380px);
+  aspect-ratio: 1;
+}
+
+.portal__hole {
+  position: absolute;
+  inset: 0;
+}
+
+.portal__swirl {
+  position: absolute;
+  inset: 11%;
+  background:
+    radial-gradient(circle, var(--plum) 0 18%, transparent 19%),
+    conic-gradient(from 0deg, var(--teal), var(--plum), var(--bubblegum), var(--chartreuse), var(--teal), var(--plum), var(--lavender), var(--teal));
+  border-radius: 50%;
+  animation: spin 9s linear infinite;
+}
+
+/* A spiral of darker rings on top of the swirl */
+.portal__swirl::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 10px, rgba(43, 26, 32, 0.25) 10px 13px);
+}
+
+.portal__hole svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: url(#wobble);
+  animation: spin 60s linear infinite reverse;
+}
+
+.portal__floater {
+  position: absolute !important;
+}
+
+.portal__floater--1 { top: -12%; left: -24%; }
+.portal__floater--2 { bottom: 2%; right: -14%; }
+
+/* ---------- Content ---------- */
+
+.portal__content {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+.portal__kicker {
+  color: var(--chartreuse);
+  font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+}
+
+.portal__name {
+  display: flex;
+  margin: 30px 0 0;
+  font-family: var(--font-blob);
+  font-weight: normal;
+  font-size: clamp(5.2rem, 17vw, 12.5rem);
+  line-height: 0.85;
+}
+
+.portal__letter {
+  position: relative;
+  display: inline-block;
+  color: var(--c);
+  -webkit-text-stroke: clamp(3px, 0.45vw, 6px) var(--ink);
+  paint-order: stroke fill;
+  text-shadow:
+    -3px 0 0 rgba(79, 176, 163, 0.6),
+    3px 1px 0 rgba(214, 58, 106, 0.6),
+    clamp(5px, 0.8vw, 9px) clamp(6px, 0.9vw, 10px) 0 var(--ink);
+  transform: rotate(var(--tilt));
+  cursor: default;
+  transition: transform 0.4s var(--ease-goo);
+}
+
+.portal__letter:hover {
+  animation: squish 0.6s var(--ease-out);
+}
+
+.portal__letter-eyes {
+  position: absolute;
+  top: 0.06em;
+  left: 50%;
+  width: 0.42em;
+  height: auto;
+  overflow: visible;
+  transform: translateX(-50%);
+}
+
+.portal__letter-eyes [data-eye] {
+  transition: transform 0.15s ease-out;
+}
+
+.portal__letter-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: lid-blink 5.5s infinite;
+  animation-delay: var(--blink-delay);
+}
+
+.portal__letter:hover .portal__letter-lid {
+  animation: lid-blink-once 0.35s ease-in-out;
+}
+
+.portal__fullname {
+  margin-top: 6px;
+  font-family: var(--font-blob);
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  line-height: 1;
+  color: var(--cream);
+  text-shadow: 3px 4px 0 var(--ink);
+}
+
+.portal__role {
+  max-width: 44ch;
+  font-size: clamp(1.05rem, 1.9vw, 1.2rem);
+  color: var(--cream);
+}
+
+.portal__role strong {
+  color: var(--chartreuse);
+}
+
+.portal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+/* ---------- Narrator ---------- */
+
+.portal__narrator {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 90px;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  max-width: 470px;
+}
+
+.portal__narration {
+  --tail: calc(100% - 30px);
+  max-width: 280px;
+  margin-bottom: 110px;
+  margin-right: -36px;
+  font-size: 1.2rem;
+}
+
+.portal__notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  color: var(--chartreuse);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ---------- Residents ---------- */
+
+.portal__peepers {
+  position: absolute !important;
+  left: 20%;
+  bottom: 70px;
+  z-index: 4;
+}
+
+.portal__skully-track {
+  position: absolute;
+  bottom: 36px;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  pointer-events: none;
+  animation: commute 26s linear infinite;
+}
+
+.portal__skully-track .creature {
+  pointer-events: auto;
+}
+
+/* Walks right, then back left. Only the drawing turns around (via the
+   button), so a speech bubble never ends up mirrored. */
+@keyframes commute {
+  0%, 100% { transform: translateX(-120px); }
+  50% { transform: translateX(calc(100vw + 20px)); }
+}
+
+.portal__skully .creature__btn {
+  animation: turn-around 26s steps(1) infinite;
+}
+
+@keyframes turn-around {
+  0% { transform: scaleX(-1); }
+  50% { transform: scaleX(1); }
+}
+
+.portal__trio {
+  position: absolute !important;
+  left: 34%;
+  bottom: 52px;
+  z-index: 5;
+}
+
+.portal__scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  z-index: 7;
+  padding: 2px 16px 4px;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--cream);
+  border: var(--line);
+  border-radius: 999px;
+  transform: translateX(-50%);
+  animation: bob 2s ease-in-out infinite;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1000px) {
+  .portal {
+    padding-bottom: 420px;
+  }
+
+  .portal__hole-wrap {
+    top: auto;
+    bottom: 150px;
+    right: 50%;
+    width: clamp(200px, 40vw, 300px);
+    transform: translateX(50%);
+  }
+
+  .portal__narrator {
+    right: auto;
+    left: var(--gutter);
+    bottom: 110px;
+    max-width: 360px;
+  }
+
+  .portal__narration {
+    margin-bottom: 100px;
+  }
+
+  .portal__peepers {
+    left: auto;
+    right: 3%;
+  }
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 640px) {
+  .portal {
+    padding-top: calc(var(--nav-h) + 24px);
+    padding-bottom: 470px;
+  }
+
+  .portal__content {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .portal__notes {
+    justify-content: center;
+  }
+
+  .portal__name {
+    margin-top: 24px;
+  }
+
+  .portal__actions .blob-btn {
+    flex: 1 1 100%;
+  }
+
+  .portal__hole-wrap {
+    bottom: 210px;
+    width: 220px;
+  }
+
+  .portal__narrator {
+    left: 10px;
+    right: 10px;
+    bottom: 96px;
+    max-width: none;
+  }
+
+  .portal__narration {
+    max-width: 230px;
+    margin-bottom: 92px;
+    font-size: 1.05rem;
+  }
+
+  .portal__molar {
+    --size: 110px !important;
+  }
+
+  .portal__molar .creature__art {
+    width: 110px;
+    height: 110px;
+  }
+
+  .portal__peepers {
+    display: none !important;
+  }
+
+  .portal__trio {
+    left: auto;
+    right: 6%;
+    bottom: 40px;
+  }
+
+  .portal__floater--1 { left: -10%; }
+}

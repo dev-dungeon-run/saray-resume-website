@@ -1,0 +1,80 @@
+.scene-header {
+  display: grid;
+  justify-items: start;
+  margin-bottom: clamp(44px, 7vw, 80px);
+}
+
+.scene-header--center {
+  justify-items: center;
+  text-align: center;
+}
+
+/* The sign-carrier walks across a long way, so its trip takes longer */
+.scene-header__sign-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin-bottom: 4px;
+  transition-duration: 0.6s, 1.6s, 0.8s !important;
+}
+
+.scene-header__sign-wrap--right {
+  flex-direction: row-reverse;
+}
+
+/* Walks while travelling, then stops */
+.scene-header__sign-wrap:not([data-in]) .creature__art {
+  animation: waddle 0.3s ease-in-out infinite;
+}
+
+.scene-header__sign {
+  position: relative;
+  margin-bottom: 26px;
+  padding: 6px 18px 8px;
+  font-family: var(--font-hand);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  line-height: 1;
+  color: var(--ink);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgba(43, 26, 32, 0.12) 18px 20px),
+    #c99a62;
+  border: var(--line);
+  border-radius: 6px 10px 8px 6px;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-4deg);
+}
+
+.scene-header__sign-wrap--right .scene-header__sign {
+  transform: rotate(4deg);
+}
+
+.scene-header__post {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 10px;
+  height: 30px;
+  background: #a87a45;
+  border: 2.5px solid var(--ink);
+  border-top: 0;
+  transform: translateX(-50%);
+}
+
+.scene-header__title {
+  max-width: 14ch;
+}
+
+.scene-header--center .scene-header__title {
+  max-width: none;
+}
+
+@media (max-width: 640px) {
+  .scene-header__carrier {
+    --size: 72px !important;
+  }
+
+  .scene-header__carrier .creature__art {
+    width: 72px;
+    height: 72px;
+  }
+}

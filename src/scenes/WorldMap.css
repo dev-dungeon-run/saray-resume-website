@@ -1,0 +1,287 @@
+/* =========================================================
+   Location 5 — The Map (education + work as islands)
+   ========================================================= */
+
+.map {
+  --title-c: var(--butter);
+}
+
+/* Rolling sea: wavy lines that slide forever */
+.map__waves {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><path d='M0 30 q15 -12 30 0 t30 0 t30 0 t30 0' fill='none' stroke='%23f5e7cf' stroke-width='3' stroke-linecap='round'/></svg>");
+  background-size: 120px 60px;
+  animation: waves 6s linear infinite;
+}
+
+@keyframes waves {
+  from { background-position: 0 0; }
+  to { background-position: 120px 0; }
+}
+
+.map .scene-intro {
+  color: var(--cream);
+}
+
+/* ---------- Route + islands ---------- */
+
+.map__sea {
+  --route-w: 150px;
+  position: relative;
+  padding-bottom: 60px;
+}
+
+.map__route {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--route-w);
+  height: 100%;
+  overflow: visible;
+  transform: translateX(-50%);
+}
+
+.map__route-guide,
+.map__route-line {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.map__route-guide {
+  stroke: rgba(245, 231, 207, 0.25);
+  stroke-width: 3;
+  stroke-dasharray: 2 12;
+}
+
+.map__route-line {
+  stroke: var(--chartreuse);
+  stroke-width: 6;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  filter: url(#wobble) drop-shadow(0 2px 0 var(--ink));
+}
+
+.map__islands {
+  position: relative;
+  display: grid;
+  gap: clamp(44px, 6vw, 80px);
+}
+
+.map__stop {
+  display: grid;
+  grid-template-columns: 1fr var(--route-w) 1fr;
+  align-items: center;
+}
+
+.map__pin {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  font-size: 1.4rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: var(--line);
+  border-radius: var(--blobby);
+  box-shadow: var(--shadow-sm);
+}
+
+.map__pin.is-current {
+  background: var(--chartreuse);
+  animation: squish 1.6s ease-in-out infinite;
+}
+
+.map__stop--left .map__island-wrap { grid-column: 1; grid-row: 1; }
+.map__stop--right .map__island-wrap { grid-column: 3; grid-row: 1; }
+
+/* An island: blobby land with a sandy shore drawn as a shadow ring */
+.map__island {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 28px 28px 26px;
+  color: var(--ink);
+  background: var(--land);
+  border: var(--line);
+  border-radius: 62% 38% 55% 45% / 40% 60% 42% 58%;
+  box-shadow:
+    0 0 0 10px rgba(234, 215, 117, 0.75),
+    0 0 0 13px var(--ink),
+    0 16px 0 13px rgba(0, 0, 0, 0.2);
+  transform: rotate(var(--tilt));
+}
+
+.map__here {
+  color: var(--hotpink);
+}
+
+.map__name {
+  font-family: var(--font-blob);
+  font-weight: normal;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  line-height: 1;
+}
+
+.map__detail {
+  font-weight: 800;
+}
+
+.map__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 6px;
+}
+
+.map__place {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.map__tag--remote { background: var(--sky); }
+.map__tag--now { background: var(--hotpink); color: var(--cream); }
+
+.map__points {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.map__points li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 1rem;
+}
+
+.map__points li::before {
+  content: "◉";
+  position: absolute;
+  left: 0;
+  color: var(--hotpink);
+}
+
+.map__stamp {
+  justify-self: end;
+  margin-top: 8px;
+  padding: 2px 12px;
+  font-family: var(--font-blob);
+  font-size: 1.1rem;
+  color: var(--hotpink);
+  border: 3px solid var(--hotpink);
+  border-radius: 10px;
+  transform: rotate(-8deg);
+}
+
+.map__monster {
+  position: absolute !important;
+  left: -30px;
+  bottom: -40px;
+  transform-origin: 50% 100%;
+  animation: tentacle-sway 5s ease-in-out infinite;
+}
+
+/* ---------- Islets ---------- */
+
+.map__islets {
+  margin-top: clamp(70px, 9vw, 110px);
+}
+
+.map__islets-title {
+  margin-bottom: 26px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--butter);
+}
+
+.map__islet-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 44px);
+}
+
+.map__islet {
+  height: 100%;
+  padding: 22px 22px 24px;
+  color: var(--ink);
+  background: var(--land);
+  border: var(--line);
+  border-radius: 40% 60% 46% 54% / 52% 44% 56% 48%;
+  box-shadow: 0 0 0 8px rgba(234, 215, 117, 0.7), 0 0 0 11px var(--ink);
+  transition: transform 0.4s var(--ease-goo);
+}
+
+.map__islet:hover {
+  transform: translateY(-6px) rotate(-2deg);
+}
+
+.map__islet h4 {
+  margin-bottom: 6px;
+  font-family: var(--font-blob);
+  font-weight: normal;
+  font-size: 1.3rem;
+  line-height: 1.05;
+}
+
+.map__islet p {
+  font-size: 0.98rem;
+}
+
+/* ---------- Tablet + phone: route on the left ---------- */
+
+@media (max-width: 860px) {
+  .map__sea {
+    --route-w: 56px;
+  }
+
+  .map__route {
+    left: 0;
+    transform: none;
+  }
+
+  .map__stop,
+  .map__stop--left,
+  .map__stop--right {
+    grid-template-columns: var(--route-w) 1fr;
+    gap: 22px;
+  }
+
+  .map__pin {
+    grid-column: 1;
+    width: 48px;
+    height: 48px;
+    font-size: 1.15rem;
+  }
+
+  .map__stop--left .map__island-wrap,
+  .map__stop--right .map__island-wrap {
+    grid-column: 2;
+  }
+
+  .map__island {
+    border-radius: 34px 46px 38px 42px;
+  }
+
+  .map__islet-list {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .map__islet {
+    border-radius: 34px 46px 38px 42px;
+  }
+
+  .map__monster {
+    display: none !important;
+  }
+}

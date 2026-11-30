@@ -1,0 +1,33 @@
+.cursor-fly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2400;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.cursor-fly.is-alive {
+  opacity: 1;
+}
+
+.cursor-fly svg {
+  display: block;
+  translate: -50% -50%;
+}
+
+.cursor-fly__wing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fly-wing 0.08s linear infinite alternate;
+}
+
+.cursor-fly__wing--b {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes fly-wing {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.35); }
+}

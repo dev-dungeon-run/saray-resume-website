@@ -1,0 +1,194 @@
+.creature {
+  position: relative;
+  display: inline-block;
+  width: var(--size);
+  line-height: 0;
+}
+
+.creature--skittish {
+  translate: var(--flee-x, 0) var(--flee-y, 0);
+  transition: translate 0.35s var(--ease-out);
+}
+
+/* A little panic wobble while running away */
+.creature--skittish.is-fleeing .creature__art {
+  animation: waddle 0.18s ease-in-out infinite;
+}
+
+.creature__btn {
+  display: block;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-radius: 40%;
+}
+
+.creature__art {
+  display: block;
+  overflow: visible;
+  filter: url(#wobble);
+  animation: boil 0.55s steps(1) infinite;
+}
+
+.creature--drift {
+  animation: drift 7s ease-in-out infinite;
+}
+
+.creature--waddle .creature__art {
+  transform-origin: 50% 90%;
+  animation: waddle 1.1s ease-in-out infinite;
+}
+
+/* ---------- Expressions ---------- */
+
+.creature .mood-happy,
+.creature .mood-shock {
+  opacity: 0;
+}
+
+.creature__btn:hover .mood-idle,
+.creature__btn:focus-visible .mood-idle,
+.creature__btn.is-talking .mood-idle {
+  opacity: 0;
+}
+
+.creature__btn:hover .mood-happy,
+.creature__btn:focus-visible .mood-happy,
+.creature__btn.is-talking .mood-happy {
+  opacity: 1;
+}
+
+/* Shock wins over happy */
+.creature__btn.is-shocked .mood-idle,
+.creature__btn.is-shocked .mood-happy {
+  opacity: 0;
+}
+
+.creature__btn.is-shocked .mood-shock {
+  opacity: 1;
+}
+
+.creature__btn.is-shocked .creature__art {
+  animation: squish 0.6s var(--ease-out);
+}
+
+/* Shocked eyes go wide */
+.creature__btn.is-shocked [data-eye] circle:first-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.6);
+}
+
+.creature [data-eye] {
+  transition: transform 0.15s ease-out;
+}
+
+/* ---------- Blinking (each eye on its own slightly random rhythm) ---------- */
+
+.creature .lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: lid-blink var(--blink, 5.2s) infinite;
+  animation-delay: var(--blink-delay, 0s);
+}
+
+.creature .lid:nth-of-type(2n) {
+  --blink: 6.3s;
+}
+
+.creature__btn:hover .lid {
+  /* hovering makes them blink right away, once */
+  animation: lid-blink-once 0.35s ease-in-out;
+}
+
+@keyframes lid-blink {
+  0%, 93%, 100% { transform: scaleY(0); }
+  96% { transform: scaleY(1); }
+}
+
+@keyframes lid-blink-once {
+  0%, 100% { transform: scaleY(0); }
+  50% { transform: scaleY(1); }
+}
+
+/* ---------- Kind-specific motion ---------- */
+
+.creature--skully .leg--a { animation: scuttle 0.35s steps(2) infinite; }
+.creature--skully .leg--b { animation: scuttle 0.35s steps(2) infinite reverse; }
+
+@keyframes scuttle {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+
+.creature--floater .tent {
+  animation: tentacle 2.4s ease-in-out infinite;
+  transform-origin: 50% 0;
+  transform-box: fill-box;
+}
+
+.creature--floater .tent:nth-child(2) { animation-delay: -0.6s; }
+.creature--floater .tent:nth-child(3) { animation-delay: -1.2s; }
+.creature--floater .tent:nth-child(4) { animation-delay: -1.8s; }
+
+@keyframes tentacle {
+  0%, 100% { transform: skewX(0deg); }
+  50% { transform: skewX(12deg); }
+}
+
+/* ---------- Speech bubble ---------- */
+
+.creature__bubble {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  z-index: 30;
+  width: max-content;
+  max-width: 240px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.3) rotate(-10deg);
+  transform-origin: bottom left;
+  transition: opacity 0.2s, transform 0.4s var(--ease-pop);
+}
+
+.creature__bubble--right {
+  left: 50%;
+}
+
+.creature__bubble--left {
+  right: 50%;
+  --tail: calc(100% - 42px);
+  transform-origin: bottom right;
+}
+
+.creature__btn.is-talking + .creature__bubble {
+  opacity: 1;
+  transform: scale(1) rotate(-2deg);
+}
+
+.creature__bubble:empty {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.creature__bubble:empty::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creature__art,
+  .creature .lid,
+  .creature--drift,
+  .creature .leg--a,
+  .creature .leg--b,
+  .creature .tent {
+    animation: none !important;
+  }
+
+  .creature--skittish {
+    translate: none;
+  }
+}

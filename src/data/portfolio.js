@@ -300,11 +300,12 @@ export const FUN_FACTS = [
 
 // ---------- Navigation ----------
 
+// Locations in the Weirdlands, in scroll order (used by the navigation).
 export const CHAPTERS = [
-  { id: "cover", label: "Hello!", page: "01" },
-  { id: "about", label: "About me", page: "02" },
-  { id: "toolbox", label: "Toolbox", page: "03" },
-  { id: "projects", label: "Projects", page: "04" },
-  { id: "path", label: "The path", page: "05" },
-  { id: "letter", label: "Say hi", page: "06" },
+  { id: "cover", label: "The Portal", color: "var(--bubblegum)" },
+  { id: "about", label: "Field Guide", color: "var(--butter)" },
+  { id: "lab", label: "The Lab", color: "var(--teal)" },
+  { id: "vault", label: "Invention Vault", color: "var(--salmon)" },
+  { id: "map", label: "The Map", color: "var(--sage)" },
+  { id: "transmitter", label: "Transmitter", color: "var(--lavender)" },
 ];
