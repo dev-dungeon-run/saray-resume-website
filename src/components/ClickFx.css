@@ -1,0 +1,16 @@
+.click-fx {
+  position: fixed;
+  z-index: 2500;
+  font-size: 1.8rem;
+  color: var(--sfx-fill);
+  pointer-events: none;
+  translate: -50% -110%;
+  animation: click-fx 0.65s var(--ease-out) forwards;
+}
+
+@keyframes click-fx {
+  0% { transform: scale(0.3) rotate(0deg); opacity: 0; }
+  25% { transform: scale(1.2) rotate(var(--fx-rot)); opacity: 1; }
+  70% { transform: scale(1) rotate(var(--fx-rot)) translateY(-10px); opacity: 1; }
+  100% { transform: scale(0.9) rotate(var(--fx-rot)) translateY(-24px); opacity: 0; }
+}

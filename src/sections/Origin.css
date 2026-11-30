@@ -1,0 +1,360 @@
+/* =========================================================
+   Chapter 1 — Origin Story
+   ========================================================= */
+
+.origin {
+  border-bottom: var(--line-thick);
+}
+
+/* ---------- Comic page of four panels ---------- */
+
+.origin__page {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: clamp(14px, 2vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.origin__cell--1 { grid-column: span 4; }
+.origin__cell--2 { grid-column: span 2; }
+.origin__cell--3 { grid-column: span 3; }
+.origin__cell--4 { grid-column: span 3; }
+
+.origin__panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  overflow: hidden;
+}
+
+.origin__caption {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  max-width: calc(100% - 20px);
+}
+
+.origin__text {
+  padding: 14px 18px 16px;
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  font-weight: 700;
+  background: #fff;
+  border-top: var(--line);
+}
+
+/* ---------- Scenes ---------- */
+
+.scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(190px, 22vw, 250px);
+  padding: 52px 16px 20px;
+  overflow: hidden;
+}
+
+.scene__icon {
+  font-size: clamp(4rem, 8vw, 6rem);
+  filter: drop-shadow(5px 5px 0 var(--ink));
+}
+
+.scene__label {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 2px 10px;
+  font-family: var(--font-comic);
+  font-size: 1.1rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--ink);
+}
+
+.scene--origin {
+  --sx: 50%;
+  --sy: 60%;
+  --line-c: rgba(255, 255, 255, 0.35);
+  background-color: var(--sky);
+}
+
+.scene__icon--pin {
+  color: var(--red);
+  animation: pin-drop 2.4s var(--ease-pop) infinite;
+}
+
+@keyframes pin-drop {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-16px); }
+}
+
+.scene--school {
+  --dot: rgba(0, 0, 0, 0.12);
+  background-color: var(--yellow);
+}
+
+.scene--school .scene__icon {
+  color: var(--blue);
+}
+
+.scene__code {
+  top: 54px;
+  left: 50%;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  translate: -50% 0;
+  animation: bob 3s ease-in-out infinite;
+}
+
+.scene--cultures {
+  gap: 14px;
+  align-content: center;
+  background:
+    linear-gradient(115deg, var(--pink) 0 50%, var(--orange) 50% 100%);
+}
+
+.scene__hello,
+.scene__hola {
+  font-family: var(--font-comic);
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.scene__hello {
+  justify-self: start;
+  margin-left: 8%;
+  transform: rotate(-4deg);
+}
+
+.scene__hola {
+  justify-self: end;
+  margin-right: 8%;
+  transform: rotate(4deg);
+}
+
+.scene--peace {
+  background: radial-gradient(circle at 30% 30%, #3b2d63, var(--night) 70%);
+}
+
+.scene__icon--moon {
+  color: var(--yellow);
+  filter: drop-shadow(0 0 18px rgba(255, 210, 63, 0.6));
+}
+
+.scene__breath {
+  position: absolute;
+  right: 12%;
+  top: 30%;
+  font-family: var(--font-comic);
+  letter-spacing: 1px;
+  font-size: 1rem;
+  animation: bob 4s ease-in-out infinite;
+}
+
+.scene__twinkle {
+  position: absolute;
+  color: #fff;
+  animation: wiggle 2.6s ease-in-out infinite;
+}
+
+.scene__twinkle--1 { top: 26%; left: 16%; font-size: 1rem; }
+.scene__twinkle--2 { bottom: 22%; left: 30%; font-size: 0.7rem; animation-delay: -1s; }
+
+/* ---------- Character file ---------- */
+
+.origin__file-wrap {
+  position: relative;
+  max-width: 880px;
+  margin: clamp(56px, 8vw, 96px) auto 0;
+}
+
+.origin__file {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--paper-2);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(-1deg);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.origin__file-stamp {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 2px 10px;
+  font-family: var(--font-comic);
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  border: 3px solid var(--red);
+  border-radius: 4px;
+  transform: rotate(8deg);
+  opacity: 0.85;
+}
+
+.origin__file-head {
+  display: flex;
+  gap: clamp(16px, 3vw, 28px);
+  align-items: flex-start;
+}
+
+.origin__file-photo {
+  flex-shrink: 0;
+  width: clamp(90px, 14vw, 130px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  padding: 6px;
+  background: #fff;
+  border: var(--line);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-4deg);
+}
+
+.origin__file-title {
+  margin-bottom: 10px;
+  font-family: var(--font-comic);
+  font-weight: normal;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.origin__stats {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.origin__stats div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+
+.origin__stats dt {
+  min-width: 66px;
+  font-family: var(--font-comic);
+  letter-spacing: 1px;
+  color: var(--red);
+}
+
+.origin__stats dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.origin__lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 3px dashed var(--ink);
+}
+
+.origin__list-title {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 2px 12px;
+  font-family: var(--font-comic);
+  font-weight: normal;
+  font-size: 1.3rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--c-text);
+  background: var(--c);
+  border: var(--line);
+}
+
+.origin__list {
+  display: grid;
+  gap: 6px;
+}
+
+.origin__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.origin__list svg {
+  flex-shrink: 0;
+  color: var(--red);
+  font-size: 0.85rem;
+}
+
+.origin__list--interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.origin__list--interests li {
+  padding: 2px 12px;
+  font-size: 0.95rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  transition: transform 0.2s var(--ease-pop), background-color 0.2s;
+}
+
+.origin__list--interests li:hover {
+  background: var(--sky);
+  transform: rotate(-3deg) scale(1.06);
+}
+
+.origin__arrow {
+  position: absolute;
+  top: -70px;
+  left: -10px;
+  transform: rotate(10deg) scaleY(-1);
+}
+
+.origin__psst {
+  top: -64px;
+  left: 80px;
+  transform: rotate(-4deg);
+}
+
+/* ---------- Tablet + phone ---------- */
+
+@media (max-width: 800px) {
+  .origin__page {
+    grid-template-columns: 1fr;
+  }
+
+  .origin__cell--1,
+  .origin__cell--2,
+  .origin__cell--3,
+  .origin__cell--4 {
+    grid-column: auto;
+  }
+
+  .origin__lists {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .origin__file-head {
+    flex-direction: column;
+  }
+
+  .origin__file-stamp {
+    top: 12px;
+    right: 12px;
+    font-size: 0.9rem;
+  }
+
+  .origin__arrow {
+    display: none;
+  }
+
+  .origin__psst {
+    left: 0;
+  }
+}

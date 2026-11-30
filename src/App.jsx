@@ -1,18 +1,13 @@
 import { Routes, Route } from "react-router-dom";
-import "./App.css";
-import Projects from "./pages/projects/Projects.jsx";
-import Resume from "./pages/resume/Resume.jsx";
+import ComicBook from "./ComicBook.jsx";
 
+// The portfolio is a single scrolling page. The router stays so old links
+// (e.g. #/resume) keep working — ComicBook scrolls them to the right chapter.
 function App() {
   return (
-    <div className="app">
-      <div className="page-content">
-        <Routes>
-          <Route path="/" element={<Projects />} />
-          <Route path="/resume" element={<Resume />} />
-        </Routes>
-      </div>
-    </div>
+    <Routes>
+      <Route path="*" element={<ComicBook />} />
+    </Routes>
   );
 }
 

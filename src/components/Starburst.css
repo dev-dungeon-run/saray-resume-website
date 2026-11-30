@@ -1,0 +1,41 @@
+.starburst {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--burst-size);
+  aspect-ratio: 1;
+}
+
+.starburst__shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Hard drop "shadow" = the same shape, offset, in ink */
+.starburst__back {
+  fill: var(--ink);
+  transform: translate(6px, 6px);
+}
+
+.starburst__front {
+  fill: var(--burst-fill);
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.starburst__text {
+  position: relative;
+  max-width: 64%;
+  font-family: var(--font-comic);
+  font-size: calc(var(--burst-size) * 0.15);
+  line-height: 1;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+  transform: rotate(-8deg);
+}

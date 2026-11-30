@@ -1,0 +1,224 @@
+html.menu-open {
+  overflow: hidden;
+}
+
+.comic-nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+}
+
+.comic-nav__bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--nav-h);
+  padding: 0 var(--gutter);
+  background: var(--paper);
+  border-bottom: var(--line);
+}
+
+/* ---------- Cover badge ---------- */
+
+.comic-nav__logo {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 0;
+  font-family: var(--font-comic);
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  background: none;
+  border: var(--line);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-2deg);
+  transition: transform 0.2s var(--ease-pop);
+}
+
+.comic-nav__logo:hover {
+  transform: rotate(2deg) scale(1.06);
+}
+
+.comic-nav__logo-name {
+  padding: 4px 10px;
+  font-size: 1.35rem;
+  color: #fff;
+  background: var(--red);
+  -webkit-text-stroke: 1px var(--ink);
+  paint-order: stroke fill;
+}
+
+.comic-nav__logo-issue {
+  display: grid;
+  place-items: center;
+  padding: 0 8px;
+  font-size: 1rem;
+  background: var(--yellow);
+  border-left: var(--line);
+}
+
+/* ---------- Desktop chapter tabs ---------- */
+
+.comic-nav__tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.comic-nav__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-family: var(--font-comic);
+  font-size: 1.05rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  transition: transform 0.2s var(--ease-pop), background-color 0.2s, border-color 0.2s;
+}
+
+.comic-nav__num {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  font-size: 0.85rem;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.comic-nav__tab:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+.comic-nav__tab:hover .comic-nav__num {
+  background: var(--red);
+}
+
+.comic-nav__tab.is-active {
+  background: var(--yellow);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-2deg);
+}
+
+.comic-nav__tab.is-active .comic-nav__num {
+  background: var(--red);
+}
+
+/* ---------- Progress ink ---------- */
+
+.comic-nav__progress {
+  position: relative;
+  z-index: 2;
+  height: 6px;
+  background: var(--paper-2);
+  border-bottom: 2px solid var(--ink);
+}
+
+.comic-nav__progress span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(-45deg, var(--red) 0 8px, var(--magenta) 8px 16px);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left;
+}
+
+/* ---------- Mobile menu ---------- */
+
+.comic-nav__menu-btn {
+  display: none;
+  min-height: 44px;
+  padding: 6px 16px;
+  font-family: var(--font-comic);
+  font-size: 1.1rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: var(--yellow);
+  border: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.comic-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  padding: calc(var(--nav-h) + 24px) var(--gutter) 24px;
+  overflow-y: auto;
+  --dot: rgba(0, 0, 0, 0.18);
+  background-color: var(--sky);
+}
+
+.comic-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.comic-menu__grid li:first-child {
+  grid-column: 1 / -1;
+}
+
+.comic-menu__panel {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  width: 100%;
+  min-height: 96px;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  background: #fff;
+  border: var(--line);
+  box-shadow: var(--shadow);
+}
+
+.comic-menu.is-open .comic-menu__grid li {
+  animation: menu-pop 0.4s var(--ease-pop) both;
+  animation-delay: calc(var(--i) * 50ms);
+}
+
+.comic-menu__panel.is-active {
+  background: var(--yellow);
+}
+
+.comic-menu__num {
+  padding: 0 8px;
+  font-family: var(--font-comic);
+  letter-spacing: 1px;
+  color: #fff;
+  background: var(--red);
+}
+
+.comic-menu__label {
+  font-family: var(--font-comic);
+  font-size: 1.8rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+@keyframes menu-pop {
+  from { opacity: 0; transform: scale(0.6) rotate(-6deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .comic-nav__tabs {
+    display: none;
+  }
+
+  .comic-nav__menu-btn {
+    display: inline-block;
+  }
+}

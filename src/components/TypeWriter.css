@@ -1,0 +1,21 @@
+.typewriter {
+  position: relative;
+  display: grid;
+}
+
+.typewriter__ghost,
+.typewriter__typed {
+  grid-area: 1 / 1;
+}
+
+.typewriter__ghost {
+  visibility: hidden;
+}
+
+.typewriter__caret {
+  animation: caret-blink 0.8s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}

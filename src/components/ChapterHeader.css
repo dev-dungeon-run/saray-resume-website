@@ -1,0 +1,90 @@
+.chapter-header {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.chapter-header__number {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 14px 2px;
+  font-family: var(--font-comic);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--yellow);
+  border: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.chapter-header__number span {
+  font-size: 1rem;
+}
+
+.chapter-header__number strong {
+  font-size: 1.6rem;
+  font-weight: normal;
+}
+
+.chapter-header__title {
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-comic);
+  font-weight: normal;
+  font-size: clamp(3rem, 10vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  column-gap: 0.28em;
+}
+
+/* Keep each word together so titles never break mid-word */
+.chapter-header__word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.chapter-header__letter {
+  display: inline-block;
+  color: var(--title-fill, #fff);
+  -webkit-text-stroke: clamp(2px, 0.4vw, 4px) var(--ink);
+  paint-order: stroke fill;
+  text-shadow: clamp(4px, 0.8vw, 8px) clamp(4px, 0.8vw, 8px) 0 var(--ink);
+}
+
+.chapter-header--dark .chapter-header__letter {
+  --title-fill: var(--yellow);
+}
+
+.chapter-header__kicker {
+  max-width: 46ch;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 700;
+}
+
+.chapter-header--dark .chapter-header__kicker {
+  color: var(--paper);
+}
+
+.chapter-header__sfx-wrap {
+  position: absolute;
+  top: -10px;
+  right: 0;
+}
+
+.chapter-header__sfx {
+  display: block;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  transform: rotate(10deg);
+  --sfx-fill: var(--red);
+  color: var(--sfx-fill);
+}
+
+@media (max-width: 700px) {
+  .chapter-header__sfx-wrap {
+    top: -36px;
+  }
+}
