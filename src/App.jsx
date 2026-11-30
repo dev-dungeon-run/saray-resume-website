@@ -1,12 +1,12 @@
 import { Routes, Route } from "react-router-dom";
-import Sketchbook from "./Sketchbook.jsx";
+import Portfolio from "./Portfolio.jsx";
 
 // The portfolio is a single scrolling page. The router stays so old links
-// (e.g. #/resume) keep working — Sketchbook scrolls them to the right page.
+// (e.g. #/resume) keep working — Portfolio scrolls them to the right section.
 function App() {
   return (
     <Routes>
-      <Route path="*" element={<Sketchbook />} />
+      <Route path="*" element={<Portfolio />} />
     </Routes>
   );
 }

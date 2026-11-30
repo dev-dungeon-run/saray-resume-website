@@ -1,55 +1,63 @@
 /* =========================================================
-   Global base + design tokens for "Saray's Sketchbook".
-   Paper, tape and marker utilities live in styles/sketch.css;
-   scroll/reveal animations in styles/motion.css.
+   Global base + design tokens — "Professional" theme.
+   Shared UI pieces (buttons, labels, section headers) live in
+   styles/ui.css; reveal animations in styles/motion.css.
    ========================================================= */
 
 :root {
-  /* Lettering */
-  --font-doodle: "Rubik Doodle Shadow", "Caveat", cursive;
-  --font-hand: "Caveat", "Patrick Hand", cursive;
-  --font-body: "Patrick Hand", "Segoe Print", "Comic Sans MS", system-ui, sans-serif;
+  /* Type */
+  --font-head: "Inter Tight", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
-  /* Marker palette (pulled from the sketchbook references) */
-  --ink: #1d1a1a;
-  --ink-soft: #4a4442;
-  --paper: #f6efe2;
-  --paper-light: #fbf7ef;
-  --kraft: #d9b98c;
-  --kraft-dark: #c49c68;
-  --powder: #bfe3ee;
-  --blush: #f7c9d6;
-  --tomato: #e4513a;
-  --pink: #f294b3;
-  --mint: #74cbb6;
-  --teal: #3a9d8f;
-  --mustard: #e7ae35;
-  --sky: #8cc6e8;
-  --lilac: #b9a3e3;
-  --grass: #9ccc65;
+  /* Light surfaces */
+  --paper: #f5f4f0;
+  --paper-2: #ecebe5;
+  --card: #fbfaf7;
+  --line: #d9d7cf;
+  --line-strong: #bdbab0;
 
-  /* Lines + shadows: soft, like paper lying on paper */
-  --line: 2.5px solid var(--ink);
-  --shadow-paper: 0 1px 1px rgba(60, 40, 20, 0.12), 0 8px 18px -8px rgba(60, 40, 20, 0.35);
-  --shadow-lift: 0 2px 2px rgba(60, 40, 20, 0.14), 0 18px 30px -12px rgba(60, 40, 20, 0.45);
+  /* Ink */
+  --ink: #0e1420;
+  --ink-2: #39404d;
+  --muted: #6b7280;
 
-  /* A hand-drawn, never-quite-round border radius */
-  --wonky: 255px 18px 225px 18px / 18px 225px 18px 255px;
-  --wonky-2: 20px 240px 18px 220px / 220px 20px 240px 18px;
+  /* Dark surfaces */
+  --night: #0b1220;
+  --night-2: #121b2d;
+  --night-line: rgba(226, 232, 240, 0.12);
+  --night-text: #e6e9ef;
+  --night-muted: #93a0b5;
+
+  /* The one accent */
+  --accent: #3d5afe;
+  --accent-soft: rgba(61, 90, 254, 0.1);
+  --accent-on-dark: #8ea2ff;
+
+  /* Code colours (terminal card) */
+  --code-key: #8ea2ff;
+  --code-str: #b7e4a7;
+  --code-num: #f5c27a;
+  --code-punct: #6b7a92;
 
   /* Layout */
-  --page-max: 1180px;
-  --gutter: clamp(16px, 4vw, 48px);
+  --page-max: 1200px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --nav-h: 64px;
+  --radius: 14px;
+  --radius-sm: 8px;
 
   /* Motion */
-  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-wobble: cubic-bezier(0.5, 1.8, 0.5, 0.8);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   color-scheme: light;
-  font: 19px/1.55 var(--font-body);
+  font: 400 17px/1.65 var(--font-body);
   color: var(--ink);
   background: var(--paper);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 *,
@@ -60,13 +68,13 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 16px);
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
-  background: #e9dfcd;
-  -webkit-font-smoothing: antialiased;
+  background: var(--paper);
 }
 
 h1,
@@ -78,8 +86,7 @@ ul,
 ol,
 dl,
 dd,
-figure,
-blockquote {
+figure {
   margin: 0;
 }
 
@@ -108,14 +115,14 @@ button {
 }
 
 :focus-visible {
-  outline: 3px dashed var(--tomato);
-  outline-offset: 4px;
-  border-radius: 6px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--mustard);
-  color: var(--ink);
+  background: var(--accent);
+  color: #fff;
 }
 
 .visually-hidden {
@@ -131,13 +138,12 @@ button {
   position: fixed;
   top: 10px;
   left: 10px;
-  z-index: 2000;
-  padding: 6px 14px;
-  font-family: var(--font-hand);
-  font-size: 1.3rem;
-  background: var(--mustard);
-  border: var(--line);
-  border-radius: var(--wonky);
+  z-index: 3000;
+  padding: 8px 14px;
+  font: 500 0.85rem var(--font-mono);
+  color: #fff;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
   transform: translateY(-200%);
 }
 

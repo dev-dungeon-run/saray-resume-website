@@ -6,13 +6,8 @@
 import portrait from "../assets/optimized/portrait.webp";
 import toonCafeArt from "../assets/optimized/toon-cafe.webp";
 import flappyArt from "../assets/optimized/flappy.webp";
-import rooftopArt from "../assets/optimized/rooftop.webp";
-import wellArt from "../assets/optimized/well.webp";
-import deskMonsterArt from "../assets/optimized/desk-monster.webp";
-import heroGirlArt from "../assets/optimized/hero-girl.webp";
-import catGirlArt from "../assets/optimized/cat-girl.webp";
 
-export const ART = { portrait, catGirl: catGirlArt };
+export const ART = { portrait };
 
 // ---------- Who ----------
 
@@ -208,10 +203,10 @@ export const MISSIONS = [
     contribution: "",
   },
   // Placeholder slots from the original site — no project yet, so no link.
-  { id: "next-1", title: "Untitled project", tech: [], image: rooftopArt, status: "soon" },
-  { id: "next-2", title: "Untitled project", tech: [], image: wellArt, status: "soon" },
-  { id: "next-3", title: "Untitled project", tech: [], image: deskMonsterArt, status: "soon" },
-  { id: "next-4", title: "Untitled project", tech: [], image: heroGirlArt, status: "soon" },
+  { id: "next-1", title: "Untitled project", tech: [], status: "soon" },
+  { id: "next-2", title: "Untitled project", tech: [], status: "soon" },
+  { id: "next-3", title: "Untitled project", tech: [], status: "soon" },
+  { id: "next-4", title: "Untitled project", tech: [], status: "soon" },
 ];
 
 // ---------- Chapter 4: Education + work ----------
@@ -300,11 +295,12 @@ export const FUN_FACTS = [
 
 // ---------- Navigation ----------
 
+// Page sections, in order (used by the navigation).
 export const CHAPTERS = [
-  { id: "cover", label: "Hello!", page: "01" },
-  { id: "about", label: "About me", page: "02" },
-  { id: "toolbox", label: "Toolbox", page: "03" },
-  { id: "projects", label: "Projects", page: "04" },
-  { id: "path", label: "The path", page: "05" },
-  { id: "letter", label: "Say hi", page: "06" },
+  { id: "top", label: "Intro", index: "00" },
+  { id: "about", label: "About", index: "01" },
+  { id: "skills", label: "Toolkit", index: "02" },
+  { id: "work", label: "Work", index: "03" },
+  { id: "experience", label: "Experience", index: "04" },
+  { id: "contact", label: "Contact", index: "05" },
 ];
