@@ -1,13 +1,11 @@
 import { Routes, Route } from "react-router-dom";
-import './App.css'
-import Navbar from './shared/navbar/navbar.jsx';
-import Projects from "./pages/projects/projects.jsx";
-import Resume from "./pages/resume/resume.jsx"
+import "./App.css";
+import Projects from "./pages/projects/Projects.jsx";
+import Resume from "./pages/resume/Resume.jsx";
 
 function App() {
   return (
     <div className="app">
-
       <div className="page-content">
         <Routes>
           <Route path="/" element={<Projects />} />

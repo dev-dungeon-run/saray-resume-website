@@ -1,15 +1,50 @@
-* {
-  box-sizing: border-box;
-}
+/* =========================================================
+   Global base styles + design tokens
+   Page-specific styles live next to each page; keep this file
+   limited to things that are truly shared by the whole site.
+   ========================================================= */
 
 :root {
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Typography */
+  --font-sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-comic: 'Bangers', cursive;
+  --font-hand: 'Pompiere', sans-serif;
 
-  font: 18px/145% var(--sans);
+  /* Comic ("projects") theme */
+  --ink: #000;
+  --comic-text: rgb(206, 197, 206);
+  --comic-red: rgba(180, 18, 18, 0.7);
+  --comic-border: 3px solid var(--ink);
+  --comic-shadow: 6px 6px 0 var(--ink);
+  --comic-shadow-sm: 3px 3px 0 var(--ink);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  /* Paper ("resume") theme */
+  --paper: rgb(254, 245, 237);
+  --paper-light: #fdf8f1;
+  --paper-border: rgb(246, 225, 203);
+  --navy: #194c89;
+  --sky: #679ad9;
+  --slate: #8da0b8;
+  --paper-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+
+  /* Motion */
+  --hover-scale: scale(1.02);
+  --transition: 0.2s ease;
+
+  font: 18px/145% var(--font-sans);
   letter-spacing: 0.18px;
   background-color: rgb(32, 30, 30);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html,
@@ -19,17 +54,34 @@ body,
   min-height: 100%;
 }
 
-#root {
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-}
-
 body {
   margin: 0;
   overflow-x: hidden;
-  background-size: contain;
-  background-position: center;
-  background-repeat: repeat;
+}
+
+#root {
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Keyboard users get a clear, consistent focus ring everywhere */
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
