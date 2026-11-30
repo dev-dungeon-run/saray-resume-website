@@ -2,7 +2,7 @@ import { SKILL_GROUPS } from "../data/portfolio.js";
 import SectionHead from "../components/SectionHead.jsx";
 import TechIcon from "../components/TechIcon.jsx";
 // Bento layout: how many of the 6 grid columns each group spans (desktop)
-const SPANS = [3, 3, 2, 2, 2, 3, 3];
+const SPANS = [3, 3, 2, 2, 2, 2, 2, 2];
 
 export default function Skills() {
   return (

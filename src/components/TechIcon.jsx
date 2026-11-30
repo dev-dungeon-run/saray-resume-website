@@ -17,6 +17,9 @@ import {
   SiUnity,
   SiJest,
   SiCypress,
+  SiClaude,
+  SiOpenai,
+  SiGithubcopilot,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 import { VscVscode, VscAzure } from "react-icons/vsc";
@@ -46,6 +49,9 @@ const ICONS = {
   jest: SiJest,
   cypress: SiCypress,
   playwright: TbMasksTheater, // no official Playwright logo in the icon set
+  claude: SiClaude,
+  openai: SiOpenai,
+  copilot: SiGithubcopilot,
 };
 
 /** Logo for a technology; falls back to a generic code icon. */

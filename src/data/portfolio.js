@@ -178,6 +178,17 @@ export const SKILL_GROUPS = [
       { name: "Playwright", icon: "playwright" },
     ],
   },
+  {
+    title: "AI Tools",
+    sfx: "BEEP!",
+    object: "robot", // hand-drawn object on its Toolbox scrap
+    color: "blue",
+    items: [
+      { name: "Claude", icon: "claude" },
+      { name: "ChatGPT", icon: "openai" },
+      { name: "GitHub Copilot", icon: "copilot" },
+    ],
+  },
 ];
 
 // ---------- Chapter 3: Projects ----------
@@ -190,7 +201,7 @@ export const MISSIONS = [
     id: "toon-cafe",
     title: "Toon Cafe",
     tech: ["HTML", "CSS"],
-    url: "https://dev-dungeon-run.github.io/cartoonCafe/",
+    url: "https://dev-dungeon-run.github.io/Toon-Cafe/",
     linkLabel: "Visit the café",
     image: toonCafeArt,
     sfx: "SLURP!",

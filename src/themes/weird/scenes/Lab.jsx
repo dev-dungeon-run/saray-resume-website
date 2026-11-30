@@ -13,6 +13,7 @@ const VESSELS = [
   { shape: "erlenmeyer", liquid: "var(--salmon)", level: 0.55 },
   { shape: "beaker", liquid: "var(--sage)", level: 0.45 },
   { shape: "erlenmeyer", liquid: "var(--butter)", level: 0.5 },
+  { shape: "round", liquid: "var(--sky)", level: 0.6 },
 ];
 
 /** Location 3 — the laboratory where her skills bubble away. */

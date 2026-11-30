@@ -131,6 +131,29 @@ const DRAWINGS = {
   ),
 };
 
+DRAWINGS.robot = (
+  // Little robot → AI tools
+  <>
+    <g className="fill" filter="url(#pencil)">
+      <rect x="34" y="34" width="52" height="40" rx="10" fill="var(--sky)" />
+      <rect x="40" y="76" width="40" height="22" rx="6" fill="var(--mint)" />
+      <circle cx="60" cy="14" r="6" fill="var(--tomato)" />
+      <rect x="44" y="60" width="32" height="6" rx="3" fill="var(--paper-light)" />
+    </g>
+    <g fill="none" stroke="var(--ink)" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="34" y="34" width="52" height="40" rx="10" />
+      <rect x="40" y="76" width="40" height="22" rx="6" />
+      <path d="M60 20 L60 34 M34 50 L24 46 M86 50 L96 46" />
+      <circle cx="60" cy="14" r="6" />
+      <path d="M48 60 L48 66 M56 60 L56 66 M64 60 L64 66 M72 60 L72 66" strokeWidth={2} />
+    </g>
+    <circle cx="49" cy="48" r="5" fill="var(--ink)" />
+    <circle cx="71" cy="48" r="5" fill="var(--ink)" />
+    <circle cx="50.5" cy="46.5" r="1.6" fill="#fff" />
+    <circle cx="72.5" cy="46.5" r="1.6" fill="#fff" />
+  </>
+);
+
 export default function ToolObject({ kind, size = 120 }) {
   return (
     <svg className="tool-object" viewBox="-4 -10 128 112" width={size} height={size * 0.875} aria-hidden="true" focusable="false">

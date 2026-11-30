@@ -23,6 +23,7 @@ const NOTES = {
   palette: "for the pretty parts",
   gamepad: "for fun (and learning)",
   magnifier: "bug hunting gear",
+  robot: "my AI sidekicks",
 };
 
 /** Page 03 — skills as collage scraps, each with a drawn object. */
