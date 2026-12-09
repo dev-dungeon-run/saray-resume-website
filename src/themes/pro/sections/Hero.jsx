@@ -16,7 +16,10 @@ const PROFILE_LINES = [
   [{ k: "  \"graduated\"" }, { p: ": " }, { n: "2026" }, { p: "," }],
   [{ k: "  \"based_in\"" }, { p: ": " }, { s: `"${PROFILE.base}"` }, { p: "," }],
   [{ k: "  \"languages\"" }, { p: ": [" }, { s: LANGUAGES.map((l) => `"${l.name}"`).join(", ") }, { p: "]," }],
-  [{ k: "  \"stack\"" }, { p: ": [" }, { s: '"React", "Python", "Java", "Unity"' }, { p: "]" }],
+  [{ k: "  \"stack\"" }, { p: ": [" }],
+  [{ s: '    "React", "TypeScript", "Java",' }],
+  [{ s: '    "Python", "Unity"' }],
+  [{ p: "  ]" }],
   [{ p: "}" }],
 ];
 
