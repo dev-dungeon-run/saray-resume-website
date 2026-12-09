@@ -108,6 +108,7 @@ export const SKILL_GROUPS = [
       { name: "Python", icon: "python" },
       { name: "Java", icon: "java" },
       { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
       { name: "HTML", icon: "html" },
       { name: "CSS", icon: "css" },
       { name: "Swift", icon: "swift" },
@@ -122,6 +123,7 @@ export const SKILL_GROUPS = [
       { name: "React", icon: "react" },
       { name: "Angular", icon: "angular" },
       { name: ".NET MAUI", icon: "dotnet" },
+      { name: "REST APIs", icon: "api" },
     ],
   },
   {
@@ -133,6 +135,7 @@ export const SKILL_GROUPS = [
       { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github" },
       { name: "VS Code", icon: "vscode" },
+      { name: "Postman", icon: "postman" },
       { name: "Android Studio", icon: "androidstudio" },
       { name: "Linux", icon: "linux" },
     ],
@@ -144,6 +147,7 @@ export const SKILL_GROUPS = [
     color: "purple",
     items: [
       { name: "MySQL / MariaDB", icon: "mysql" },
+      { name: "SQL Server", icon: "sqlserver" },
       { name: "MongoDB Atlas", icon: "mongodb" },
       { name: "Azure DB", icon: "azure" },
     ],

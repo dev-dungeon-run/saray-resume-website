@@ -20,10 +20,13 @@ import {
   SiClaude,
   SiOpenai,
   SiGithubcopilot,
+  SiTypescript,
+  SiPostman,
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
+import { DiMsqlServer } from "react-icons/di";
 import { VscVscode, VscAzure } from "react-icons/vsc";
-import { TbBrandAdobe, TbMasksTheater, TbCode } from "react-icons/tb";
+import { TbBrandAdobe, TbMasksTheater, TbCode, TbApi } from "react-icons/tb";
 
 const ICONS = {
   python: SiPython,
@@ -52,6 +55,10 @@ const ICONS = {
   claude: SiClaude,
   openai: SiOpenai,
   copilot: SiGithubcopilot,
+  typescript: SiTypescript,
+  postman: SiPostman,
+  sqlserver: DiMsqlServer,
+  api: TbApi,
 };
 
 /** Logo for a technology; falls back to a generic code icon. */
